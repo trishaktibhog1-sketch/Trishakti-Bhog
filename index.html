@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,6 +127,11 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
     .icon-btn:hover { background: var(--green-soft); }
+    .user-init {
+      font-size: 14px; font-weight: 800; color: #fff;
+      background: var(--green); border-color: var(--green);
+    }
+    .user-init:hover { background: var(--green-hover); }
     .badge-dot {
       position: absolute; top: -4px; right: -4px;
       min-width: 19px; height: 19px; border-radius: 20px;
@@ -197,6 +203,7 @@
       border: 1px solid transparent; cursor: pointer;
       transition: all 0.16s ease;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-green:hover { background: var(--green-hover); }
     .btn-gold { background: var(--gold); color: #2c1608; }
@@ -213,7 +220,41 @@
       font-family: inherit; font-size: 13px; background: #fff; outline: none;
     }
     .input:focus { border-color: var(--green); }
+    .input[readonly] { background: #f5ece3; color: #6b5344; cursor: not-allowed; }
     textarea.input { resize: vertical; min-height: 76px; }
+
+    /* Auth Card & Tabs */
+    .auth-wrap { max-width: 480px; margin: 10px auto; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f5ece3; padding: 5px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .auth-tab {
+      border: none; background: transparent; padding: 9px 12px; border-radius: 9px;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: #573926;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .auth-tab.active {
+      background: var(--green); color: #fff; box-shadow: 0 2px 8px rgba(139, 69, 19, 0.22);
+    }
+    .pw-wrap { position: relative; }
+    .pw-wrap .input { padding-right: 38px; }
+    .pw-eye {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: #786254; cursor: pointer;
+      font-size: 14px; padding: 4px;
+    }
+    .auth-err {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+      padding: 8px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      margin-bottom: 12px; display: none;
+    }
+    .auth-err.show { display: block; }
+    .link-btn {
+      border: none; background: transparent; color: var(--green);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      text-decoration: underline;
+    }
 
     .sec-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -564,7 +605,7 @@
     </div>
 
     <div class="header-actions">
-      <button class="icon-btn" title="Account" onclick="window.goPage('account')"><i class="fa-regular fa-user"></i></button>
+      <button class="icon-btn" id="hdrUserBtn" title="Login / Account" onclick="window.goPage('account')"><i class="fa-regular fa-user"></i></button>
       <button class="icon-btn" title="Track Order" onclick="window.goPage('track')"><i class="fa-solid fa-truck-fast"></i></button>
       <button class="icon-btn" title="Cart" onclick="window.goPage('cart')">
         <i class="fa-solid fa-cart-shopping"></i>
@@ -861,8 +902,13 @@
 
   <!-- ==================== 11. ACCOUNT SECTION ==================== -->
   <section class="section-view" id="view-account">
-    <div class="sec-head"><h2>My Account</h2></div>
-    <div class="account-grid">
+    <div class="sec-head"><h2 id="accHeading">My Account</h2></div>
+
+    <!-- Shown when NOT logged in -->
+    <div id="authGateBox" class="auth-wrap" style="display:none;"></div>
+
+    <!-- Shown when logged in -->
+    <div id="accLoggedBox" class="account-grid" style="display:none;">
       <div class="card acc-menu" id="accMenu">
         <button class="active" data-ap="profile" onclick="window.switchAccTab('profile', this)"><i class="fa-regular fa-user"></i> My Profile</button>
         <button data-ap="addresses" onclick="window.switchAccTab('addresses', this)"><i class="fa-solid fa-location-dot"></i> My Addresses</button>
@@ -870,7 +916,7 @@
         <button onclick="window.goPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet & Rewards</button>
         <button onclick="window.goPage('reviews')"><i class="fa-regular fa-star"></i> My Reviews</button>
         <button data-ap="refer" onclick="window.switchAccTab('refer', this)"><i class="fa-solid fa-share-nodes"></i> Refer & Earn</button>
-        <button style="color:var(--danger);" onclick="window.resetLocalProfile()"><i class="fa-solid fa-right-from-bracket"></i> Reset / Logout</button>
+        <button style="color:var(--danger);" onclick="window.logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
       </div>
       <div class="card" id="accContent"></div>
     </div>
@@ -965,13 +1011,21 @@
 
 <div class="toast-wrap" id="toastWrap"></div>
 
-<!-- ==================== FIREBASE + IMGBB STORE SCRIPT ==================== -->
+<!-- ==================== FIREBASE + AUTH + IMGBB STORE SCRIPT ==================== -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
   import {
-    getDatabase, ref, set, push, update, onValue
+    getDatabase, ref, set, push, update, get, onValue
   } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    sendPasswordResetEmail
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
   // ======= SAME FIREBASE CONFIG AS ADMIN PANEL =======
   const firebaseConfig = {
@@ -991,6 +1045,7 @@
   const app = initializeApp(firebaseConfig);
   try { getAnalytics(app); } catch (e) {}
   const db = getDatabase(app);
+  const auth = getAuth(app);
 
   // Fallback SVG image
   const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -1008,27 +1063,28 @@
     set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
   };
 
+  let currentUser = null;
+  let isSigningUp = false;
+  let pendingCheckoutAfterAuth = false;
+  let authMode = "login"; // "login" | "signup"
+
+  const emptyProfile = () => ({ name: "", email: "", phone: "", address: "" });
+
   const local = {
     cart: ls.get("sa_cart", {}),              // { productId: qty }
     wishlist: ls.get("sa_wish", []),          // [ productId ]
     coupon: ls.get("sa_coupon", null),        // coupon object
     myOrderIds: ls.get("sa_orders", []),      // [ orderNo ]
     familyMembers: ls.get("sa_family", ["Mummy", "Papa"]),
-    profile: ls.get("sa_profile", {
-      name: "Nikhil Kumar",
-      email: "nikhil@gmail.com",
-      phone: "9876543210",
-      address: "DE-31, Basanti Colony, Rourkela, Odisha - 769012"
-    }),
-    addresses: ls.get("sa_addrs", [
-      { label: "Home", name: "Nikhil Kumar", phone: "9876543210", text: "DE-31, Basanti Colony, Rourkela, Odisha - 769012" }
-    ])
+    profile: emptyProfile(),
+    addresses: []
   };
 
   // Remote synced state
   const store = {
     products: {},
     categories: {},
+    customers: {},
     orders: {},
     walletTransactions: {},
     offers: {},
@@ -1071,7 +1127,7 @@
     el.className = "toast" + (type === "err" ? " err" : type === "warn" ? " warn" : "");
     el.innerHTML = `<i class="fa-solid ${type === "err" ? "fa-circle-xmark" : type === "warn" ? "fa-triangle-exclamation" : "fa-circle-check"}"></i> ${esc(msg)}`;
     document.getElementById("toastWrap").appendChild(el);
-    setTimeout(() => el.remove(), 3200);
+    setTimeout(() => el.remove(), 3500);
   }
   function saveLocal() {
     ls.set("sa_cart", local.cart);
@@ -1079,8 +1135,17 @@
     ls.set("sa_coupon", local.coupon);
     ls.set("sa_orders", local.myOrderIds);
     ls.set("sa_family", local.familyMembers);
-    ls.set("sa_profile", local.profile);
-    ls.set("sa_addrs", local.addresses);
+  }
+  function friendlyAuthErr(err) {
+    const c = err?.code || "";
+    if (c === "auth/email-already-in-use") return "Ye email pehle se registered hai. Kripya Login karein.";
+    if (c === "auth/invalid-email") return "Email ID sahi nahi hai.";
+    if (c === "auth/weak-password") return "Password kam se kam 6 characters ka hona chahiye.";
+    if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Email ya Password galat hai.";
+    if (c === "auth/too-many-requests") return "Bahut zyada koshish ki gayi. Kuch der baad try karein.";
+    if (c === "auth/operation-not-allowed") return "Firebase Console → Authentication → Sign-in method me Email/Password enable karein.";
+    if (c === "auth/network-request-failed") return "Internet connection check karein.";
+    return err?.message || "Kuch galat ho gaya. Dobara try karein.";
   }
 
   // Fallback demo if Firebase is completely empty
@@ -1098,18 +1163,294 @@
     };
   }
 
-  // ======= WALLET BALANCE HELPER =======
+  // ======= SYNC PROFILE FROM FIREBASE =======
+  function syncProfileFromStore() {
+    if (!currentUser) {
+      local.profile = emptyProfile();
+      local.addresses = [];
+      return;
+    }
+    const dbCust = store.customers?.[currentUser.uid];
+    if (dbCust) {
+      local.profile = {
+        name: dbCust.name || "",
+        email: dbCust.email || currentUser.email || "",
+        phone: dbCust.phone || "",
+        address: dbCust.address || dbCust.city || ""
+      };
+    } else {
+      local.profile = {
+        ...local.profile,
+        email: currentUser.email || local.profile.email || ""
+      };
+    }
+    local.addresses = local.profile.address
+      ? [{ label: "Home", name: local.profile.name, phone: local.profile.phone, text: local.profile.address }]
+      : [];
+  }
+
+  // ======= WALLET BALANCE HELPER (PER CUSTOMER) =======
   function getCustomerTxns() {
+    if (!currentUser) return [];
+    const uid = currentUser.uid;
+    const em = (local.profile.email || currentUser.email || "").trim().toLowerCase();
     const nm = (local.profile.name || "").trim().toLowerCase();
     const all = Object.values(store.walletTransactions || {});
-    const mine = all.filter(t => (t.customer || "").trim().toLowerCase() === nm);
-    return mine.length ? mine : all.slice(0, 8);
+    return all.filter(t => {
+      if (t.userId && t.userId === uid) return true;
+      if (em && (t.email || "").trim().toLowerCase() === em) return true;
+      if (!t.userId && !t.email && nm && (t.customer || "").trim().toLowerCase() === nm) return true;
+      return false;
+    });
   }
   function getWalletBalance() {
     const txns = getCustomerTxns();
     const bal = txns.reduce((a, t) => a + (t.type === "Debit" ? -Number(t.amount || 0) : Number(t.amount || 0)), 0);
     return Math.max(0, bal);
   }
+
+  // ======= AUTH FORM HTML (REUSABLE IN ACCOUNT PAGE & MODAL) =======
+  function authFormHtml(prefix = "pg") {
+    const isSignup = authMode === "signup";
+    return `
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab ${!isSignup ? "active" : ""}" onclick="window.setAuthMode('login', '${prefix}')">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+        <button type="button" class="auth-tab ${isSignup ? "active" : ""}" onclick="window.setAuthMode('signup', '${prefix}')">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </div>
+      <div class="auth-err" id="${prefix}AuthErr"></div>
+      ${isSignup ? `
+        <form onsubmit="window.handleSignup(event, '${prefix}')">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input class="input" id="${prefix}SuName" placeholder="Apna poora naam likhein" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input class="input" id="${prefix}SuPhone" type="tel" maxlength="15" placeholder="e.g. 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label>Full Address *</label>
+            <textarea class="input" id="${prefix}SuAddr" placeholder="House No, Colony, City, Pincode" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Email ID *</label>
+            <input class="input" id="${prefix}SuEmail" type="email" placeholder="example@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password (min 6 characters) *</label>
+            <div class="pw-wrap">
+              <input class="input" id="${prefix}SuPass" type="password" minlength="6" placeholder="Password banayein" required />
+              <button type="button" class="pw-eye" onclick="window.togglePw('${prefix}SuPass', this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green btn-block" id="${prefix}SuBtn" style="padding:11px; margin-top:4px;">
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </button>
+          <p style="text-align:center; font-size:12.5px; color:#786254; margin-top:12px;">
+            Pehle se account hai? <button type="button" class="link-btn" onclick="window.setAuthMode('login', '${prefix}')">Login karein</button>
+          </p>
+        </form>
+      ` : `
+        <form onsubmit="window.handleLogin(event, '${prefix}')">
+          <div class="form-group">
+            <label>Email ID *</label>
+            <input class="input" id="${prefix}LiEmail" type="email" placeholder="example@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password *</label>
+            <div class="pw-wrap">
+              <input class="input" id="${prefix}LiPass" type="password" placeholder="Apna password daalein" required />
+              <button type="button" class="pw-eye" onclick="window.togglePw('${prefix}LiPass', this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div style="text-align:right; margin:-4px 0 12px;">
+            <button type="button" class="link-btn" onclick="window.handleForgotPw('${prefix}')">Password bhool gaye?</button>
+          </div>
+          <button type="submit" class="btn btn-green btn-block" id="${prefix}LiBtn" style="padding:11px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </button>
+          <p style="text-align:center; font-size:12.5px; color:#786254; margin-top:12px;">
+            Naye customer hain? <button type="button" class="link-btn" onclick="window.setAuthMode('signup', '${prefix}')">Naya Account banayein</button>
+          </p>
+        </form>
+      `}
+    `;
+  }
+
+  window.togglePw = (id, btn) => {
+    const el = document.getElementById(id); if (!el) return;
+    const show = el.type === "password";
+    el.type = show ? "text" : "password";
+    btn.innerHTML = `<i class="fa-regular ${show ? "fa-eye-slash" : "fa-eye"}"></i>`;
+  };
+
+  window.setAuthMode = (mode, prefix = "pg") => {
+    authMode = mode;
+    if (prefix === "mdl") {
+      document.getElementById("modalTitle").textContent = mode === "signup" ? "Create New Account" : "Customer Login";
+      document.getElementById("modalBody").innerHTML = authFormHtml("mdl");
+    } else {
+      renderAccount();
+    }
+  };
+
+  window.openAuthModal = (mode = "login", goChkAfter = false) => {
+    authMode = mode;
+    pendingCheckoutAfterAuth = goChkAfter;
+    window.openModal(
+      mode === "signup" ? "Create New Account" : "Customer Login",
+      `<p style="font-size:12.5px; color:#786254; margin-bottom:12px;">Order, wallet aur address save rakhne ke liye Login ya naya Account banayein.</p>${authFormHtml("mdl")}`,
+      `<button class="btn btn-outline btn-sm" onclick="window.closeModal()">Close</button>`
+    );
+  };
+
+  function showAuthErr(prefix, msg) {
+    const el = document.getElementById(prefix + "AuthErr");
+    if (!el) return toast(msg, "err");
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+
+  window.handleSignup = async (e, prefix) => {
+    e.preventDefault();
+    const name = document.getElementById(prefix + "SuName").value.trim();
+    const phone = document.getElementById(prefix + "SuPhone").value.trim();
+    const address = document.getElementById(prefix + "SuAddr").value.trim();
+    const email = document.getElementById(prefix + "SuEmail").value.trim().toLowerCase();
+    const pass = document.getElementById(prefix + "SuPass").value;
+    if (!name || !phone || !address || !email || pass.length < 6) {
+      return showAuthErr(prefix, "Saari details sahi se bharein (Password min 6 characters).");
+    }
+
+    const btn = document.getElementById(prefix + "SuBtn");
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...`;
+    isSigningUp = true;
+
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const uid = cred.user.uid;
+      const custData = {
+        uid,
+        name,
+        phone,
+        email,
+        address,
+        city: address.slice(0, 40),
+        orders: 0,
+        wallet: 0,
+        status: "Active",
+        createdAt: new Date().toISOString()
+      };
+      await set(ref(db, `customers/${uid}`), custData);
+
+      store.customers[uid] = custData;
+      currentUser = cred.user;
+      local.profile = { name, email, phone, address };
+      local.addresses = [{ label: "Home", name, phone, text: address }];
+      local.myOrderIds = [];
+      saveLocal();
+      isSigningUp = false;
+
+      if (prefix === "mdl") window.closeModal();
+      toast("Account successfully ban gaya! Welcome " + name + "!");
+      renderAll();
+
+      if (pendingCheckoutAfterAuth) {
+        pendingCheckoutAfterAuth = false;
+        window.goPage("checkout");
+      }
+    } catch (err) {
+      isSigningUp = false;
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-user-plus"></i> Create Account`;
+      showAuthErr(prefix, friendlyAuthErr(err));
+    }
+  };
+
+  window.handleLogin = async (e, prefix) => {
+    e.preventDefault();
+    const email = document.getElementById(prefix + "LiEmail").value.trim().toLowerCase();
+    const pass = document.getElementById(prefix + "LiPass").value;
+    if (!email || !pass) return showAuthErr(prefix, "Email aur Password dono bharein.");
+
+    const btn = document.getElementById(prefix + "LiBtn");
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Logging in...`;
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      currentUser = cred.user;
+      const snap = await get(ref(db, `customers/${cred.user.uid}`));
+      if (snap.exists()) {
+        store.customers[cred.user.uid] = snap.val();
+      }
+      syncProfileFromStore();
+
+      if (prefix === "mdl") window.closeModal();
+      toast("Welcome back" + (local.profile.name ? ", " + local.profile.name : "") + "!");
+      renderAll();
+
+      if (pendingCheckoutAfterAuth) {
+        pendingCheckoutAfterAuth = false;
+        window.goPage("checkout");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> Login`;
+      showAuthErr(prefix, friendlyAuthErr(err));
+    }
+  };
+
+  window.handleForgotPw = async (prefix) => {
+    const email = document.getElementById(prefix + "LiEmail")?.value.trim();
+    if (!email) return showAuthErr(prefix, "Pehle upar apna Email ID likhein, phir Forgot Password dabayein.");
+    try {
+      await sendPasswordResetEmail(auth, email);
+      toast("Password reset link " + email + " par bhej diya gaya hai!");
+    } catch (err) {
+      showAuthErr(prefix, friendlyAuthErr(err));
+    }
+  };
+
+  window.logoutUser = async () => {
+    if (!confirm("Kya aap apne account se Logout karna chahte hain?")) return;
+    try {
+      await signOut(auth);
+      currentUser = null;
+      local.profile = emptyProfile();
+      local.addresses = [];
+      local.myOrderIds = [];
+      saveLocal();
+      toast("Logout ho gaya!");
+      authMode = "login";
+      renderAll();
+      window.goPage("account");
+    } catch (err) {
+      toast("Logout failed: " + err.message, "err");
+    }
+  };
+
+  // Watch Firebase Auth state
+  onAuthStateChanged(auth, async (user) => {
+    if (isSigningUp) return;
+    currentUser = user || null;
+    if (currentUser) {
+      try {
+        const snap = await get(ref(db, `customers/${currentUser.uid}`));
+        if (snap.exists()) store.customers[currentUser.uid] = snap.val();
+      } catch {}
+      syncProfileFromStore();
+    } else {
+      local.profile = emptyProfile();
+      local.addresses = [];
+    }
+    renderAll();
+  });
 
   // ======= NAVIGATION =======
   window.goPage = (p) => {
@@ -1143,7 +1484,10 @@
     document.getElementById("modalFoot").innerHTML = foot;
     document.getElementById("modalBg").classList.add("open");
   };
-  window.closeModal = () => document.getElementById("modalBg").classList.remove("open");
+  window.closeModal = () => {
+    document.getElementById("modalBg").classList.remove("open");
+    pendingCheckoutAfterAuth = false;
+  };
   document.getElementById("modalBg").addEventListener("click", (e) => { if (e.target.id === "modalBg") window.closeModal(); });
 
   // ======= IMGBB UPLOAD (FOR CUSTOMER REVIEW PHOTOS) =======
@@ -1182,7 +1526,11 @@
     renderContact();
     if (document.getElementById("view-cart").classList.contains("active")) window.renderCart();
     if (document.getElementById("view-checkout").classList.contains("active")) window.renderCheckout();
-    if (document.getElementById("view-account").classList.contains("active")) renderAccount();
+    if (document.getElementById("view-account").classList.contains("active")) {
+      const activeEl = document.activeElement;
+      const editingInside = activeEl && document.getElementById("view-account").contains(activeEl) && ["INPUT", "TEXTAREA"].includes(activeEl.tagName);
+      if (!editingInside) renderAccount();
+    }
     maybeInjectPixel();
   }
 
@@ -1210,6 +1558,17 @@
     const qty = Object.values(local.cart).reduce((a, b) => a + Number(b || 0), 0);
     document.getElementById("cartBadge").textContent = qty;
     document.getElementById("hdrWallet").textContent = inr(getWalletBalance());
+    const userBtn = document.getElementById("hdrUserBtn");
+    if (currentUser) {
+      const init = (local.profile.name || currentUser.email || "U")[0].toUpperCase();
+      userBtn.classList.add("user-init");
+      userBtn.textContent = init;
+      userBtn.title = local.profile.name || currentUser.email || "My Account";
+    } else {
+      userBtn.classList.remove("user-init");
+      userBtn.innerHTML = `<i class="fa-regular fa-user"></i>`;
+      userBtn.title = "Login / Create Account";
+    }
   }
 
   // Meta Pixel dynamic hook from Admin Panel Settings
@@ -1464,14 +1823,27 @@
   // ======= CHECKOUT & PLACE ORDER (WRITES TO FIREBASE) =======
   window.goCheckout = () => {
     if (!Object.keys(local.cart).length) return toast("Pehle cart me product add karein!", "warn");
+    if (!currentUser) {
+      toast("Order place karne ke liye Login ya Account banayein!", "warn");
+      return window.openAuthModal("login", true);
+    }
     window.goPage("checkout");
   };
 
   window.renderCheckout = () => {
-    const addr = local.addresses[0] || { name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
-    document.getElementById("chkAddressBox").innerHTML = `
-      <strong>${esc(addr.name)}</strong> (${esc(addr.phone)})<br>
-      <span style="font-size:12.5px; color:#4b3527;">${esc(addr.text)}</span>`;
+    if (!currentUser) {
+      document.getElementById("chkAddressBox").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:13px; color:#5e493b;">Order ke liye please Login ya naya Account banayein.</span>
+          <button class="btn btn-green btn-sm" onclick="window.openAuthModal('login', true)">Login / Sign Up</button>
+        </div>`;
+    } else {
+      const addr = local.addresses[0] || { name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
+      document.getElementById("chkAddressBox").innerHTML = addr.text
+        ? `<strong>${esc(addr.name)}</strong> (${esc(addr.phone)})<br>
+           <span style="font-size:12.5px; color:#4b3527;">${esc(addr.text)}</span>`
+        : `<span style="font-size:12.5px; color:#b45309;">Kripya delivery address add karein.</span>`;
+    }
 
     const py = store.settings?.payments || {};
     const methods = [];
@@ -1512,6 +1884,7 @@
   window.selectPay = (m) => { selectedPay = m; window.renderCheckout(); };
 
   window.openAddressModal = () => {
+    if (!currentUser) return window.openAuthModal("login", false);
     const a = local.addresses[0] || {};
     window.openModal("Delivery Address", `
       <div class="form-row">
@@ -1522,26 +1895,46 @@
     `, `<button class="btn btn-outline" onclick="window.closeModal()">Cancel</button>
         <button class="btn btn-green" onclick="window.saveAddr()">Save Address</button>`);
   };
-  window.saveAddr = () => {
+  window.saveAddr = async () => {
     const name = document.getElementById("adName").value.trim();
     const phone = document.getElementById("adPhone").value.trim();
     const text = document.getElementById("adText").value.trim();
     if (!name || !phone || !text) return toast("Fill all address fields", "warn");
     local.addresses[0] = { label: "Home", name, phone, text };
     local.profile = { ...local.profile, name, phone, address: text };
-    saveLocal(); window.closeModal(); window.renderCheckout(); toast("Address updated!");
+    if (currentUser) {
+      try {
+        await update(ref(db, `customers/${currentUser.uid}`), {
+          name, phone, address: text, city: text.slice(0, 40), updatedAt: new Date().toISOString()
+        });
+      } catch {}
+    }
+    window.closeModal();
+    if (document.getElementById("view-checkout").classList.contains("active")) window.renderCheckout();
+    if (document.getElementById("view-account").classList.contains("active")) renderAccount();
+    toast("Address updated!");
   };
 
   window.placeOrder = async () => {
+    if (!currentUser) {
+      toast("Order place karne ke liye Login ya Account banayein!", "warn");
+      return window.openAuthModal("login", true);
+    }
     const useW = document.getElementById("useWalletChk").checked;
     const t = calcTotals(useW);
     if (!t.items.length) return toast("Cart is empty", "warn");
-    const addr = local.addresses[0] || local.profile;
+    const addr = local.addresses[0] || { name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
+    if (!addr.text || !addr.phone) {
+      toast("Pehle apna delivery address aur mobile number add karein!", "warn");
+      return window.openAddressModal();
+    }
     const orderNo = "#ORD" + Math.floor(10000 + Math.random() * 89999);
     const itemsText = t.items.map(i => `${i.name} x${i.qty}`).join(", ");
     const orderObj = {
       orderNo,
-      customer: addr.name || "Customer",
+      userId: currentUser.uid,
+      email: local.profile.email || currentUser.email || "",
+      customer: addr.name || local.profile.name || "Customer",
       phone: addr.phone || "",
       address: addr.text || "",
       items: itemsText,
@@ -1574,15 +1967,25 @@
       // Wallet transactions (debit if used + 5% cashback reward!)
       if (t.walletUsed > 0) {
         await set(push(ref(db, "walletTransactions")), {
+          userId: currentUser.uid, email: orderObj.email,
           customer: orderObj.customer, type: "Debit", desc: `Used on ${orderNo}`, amount: t.walletUsed, date: new Date().toISOString()
         });
       }
       const cashback = Math.round(t.subtotal * 0.05);
       if (cashback > 0) {
         await set(push(ref(db, "walletTransactions")), {
+          userId: currentUser.uid, email: orderObj.email,
           customer: orderObj.customer, type: "Credit", desc: `Cashback ${orderNo}`, amount: cashback, date: new Date().toISOString()
         });
       }
+
+      // Update customer stats in Firebase
+      try {
+        await update(ref(db, `customers/${currentUser.uid}`), {
+          orders: getMyOrdersList().length + 1,
+          wallet: Math.max(0, getWalletBalance() - t.walletUsed + cashback)
+        });
+      } catch {}
 
       // Clear cart
       local.myOrderIds.unshift(orderNo);
@@ -1631,6 +2034,15 @@
     document.getElementById("walletBigBal").textContent = inr(bal);
     document.getElementById("walletMonthTxt").textContent = `${months} / 5 Months Completed`;
     renderMonthDots("walletMonthDots", months);
+    if (!currentUser) {
+      document.getElementById("walletHistoryBox").innerHTML = `
+        <div class="empty">
+          <i class="fa-solid fa-wallet"></i>
+          Apna wallet balance aur history dekhne ke liye Login karein.<br><br>
+          <button class="btn btn-green btn-sm" onclick="window.goPage('account')">Login / Create Account</button>
+        </div>`;
+      return;
+    }
     const txns = [...getCustomerTxns()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     document.getElementById("walletHistoryBox").innerHTML = txns.length ? txns.map(t => `
       <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed #e5d5c5;">
@@ -1650,12 +2062,19 @@
     renderMonthDots("schemeDots", m);
   }
 
-  // ======= MY ORDERS =======
+  // ======= MY ORDERS (PER CUSTOMER) =======
   function getMyOrdersList() {
+    if (!currentUser) return [];
+    const uid = currentUser.uid;
+    const em = (local.profile.email || currentUser.email || "").trim().toLowerCase();
     const ph = (local.profile.phone || "").replace(/\D/g, "");
     const all = Object.values(store.orders || {}).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const mine = all.filter(o => local.myOrderIds.includes(o.orderNo) || (ph && (o.phone || "").replace(/\D/g, "") === ph));
-    return mine.length ? mine : all.slice(0, 5);
+    return all.filter(o =>
+      (o.userId && o.userId === uid) ||
+      (em && (o.email || "").trim().toLowerCase() === em) ||
+      local.myOrderIds.includes(o.orderNo) ||
+      (ph && !o.userId && (o.phone || "").replace(/\D/g, "") === ph)
+    );
   }
   window.setOrderFilter = (f, btn) => {
     orderFilter = f;
@@ -1664,6 +2083,15 @@
     renderOrders();
   };
   function renderOrders() {
+    if (!currentUser) {
+      document.getElementById("myOrdersList").innerHTML = `
+        <div class="card empty">
+          <i class="fa-solid fa-user-lock"></i>
+          Apne orders dekhne ke liye Login ya naya Account banayein.<br><br>
+          <button class="btn btn-green btn-sm" onclick="window.goPage('account')">Login / Create Account</button>
+        </div>`;
+      return;
+    }
     let list = getMyOrdersList();
     if (orderFilter !== "All") list = list.filter(o => o.status === orderFilter);
     document.getElementById("myOrdersList").innerHTML = list.length ? list.map(o => `
@@ -1705,6 +2133,7 @@
     try {
       await set(push(ref(db, "bulkOrders")), {
         id: "BLK-" + Math.floor(100 + Math.random() * 899),
+        userId: currentUser?.uid || "",
         name, phone, qtyKg, type: document.getElementById("blkType").value,
         value: qtyKg * 32, status: "Pending"
       });
@@ -1737,7 +2166,7 @@
   window.openAddReviewModal = () => {
     window.openModal("Add Your Review", `
       <div class="form-row">
-        <div class="form-group"><label>Your Name *</label><input class="input" id="rvName" value="${esc(local.profile.name)}" /></div>
+        <div class="form-group"><label>Your Name *</label><input class="input" id="rvName" value="${esc(local.profile.name || "")}" placeholder="Apna naam likhein" /></div>
         <div class="form-group"><label>Rating</label><select class="input" id="rvRate"><option value="5">5 Stars ★</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select></div>
       </div>
       <div class="form-group"><label>Your Experience *</label><textarea class="input" id="rvText" placeholder="Roti soft banti hai? Quality kaisi lagi?"></textarea></div>
@@ -1819,7 +2248,7 @@
       </div>`;
   };
 
-  // ======= ACCOUNT =======
+  // ======= ACCOUNT (LOGIN / SIGNUP + EDIT PROFILE) =======
   window.switchAccTab = (t, btn) => {
     accTab = t;
     document.querySelectorAll("#accMenu button").forEach(b => b.classList.remove("active"));
@@ -1827,28 +2256,59 @@
     renderAccount();
   };
   function renderAccount() {
+    const gate = document.getElementById("authGateBox");
+    const logged = document.getElementById("accLoggedBox");
+    const heading = document.getElementById("accHeading");
+
+    if (!currentUser) {
+      heading.textContent = authMode === "signup" ? "Create New Account" : "Customer Login";
+      gate.style.display = "block";
+      logged.style.display = "none";
+      gate.innerHTML = `
+        <div class="card">
+          <div style="text-align:center; margin-bottom:14px;">
+            <div style="width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg,#5c2c16,#9c5221); color:#ffd45c; display:inline-flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:8px;">
+              <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+            <h3 style="font-size:18px; font-weight:800; color:var(--green-dark);">Welcome to ${esc(store.settings.brandName || "Trishakti Bhog")}</h3>
+            <p style="font-size:12.5px; color:#786254;">Apne email aur password se login ya naya account banayein.</p>
+          </div>
+          ${authFormHtml("pg")}
+        </div>`;
+      return;
+    }
+
+    heading.textContent = "My Account";
+    gate.style.display = "none";
+    logged.style.display = "grid";
+
     const box = document.getElementById("accContent");
     const p = local.profile;
     if (accTab === "profile") {
       box.innerHTML = `
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
-          <div style="width:62px; height:62px; border-radius:50%; background:var(--green-soft); color:var(--green-dark); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800;">${esc((p.name || "U")[0].toUpperCase())}</div>
-          <div style="flex:1;"><h3 style="font-size:19px; font-weight:800;">${esc(p.name)}</h3><div style="font-size:13px; color:#786254;">${esc(p.email)}</div></div>
+          <div style="width:62px; height:62px; border-radius:50%; background:var(--green-soft); color:var(--green-dark); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800;">${esc((p.name || p.email || "U")[0].toUpperCase())}</div>
+          <div style="flex:1;">
+            <h3 style="font-size:19px; font-weight:800;">${esc(p.name || "Customer")}</h3>
+            <div style="font-size:13px; color:#786254;">${esc(p.email || currentUser.email || "")}</div>
+          </div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Full Name</label><input class="input" id="prName" value="${esc(p.name)}" /></div>
-          <div class="form-group"><label>Email</label><input class="input" id="prEmail" value="${esc(p.email)}" /></div>
-          <div class="form-group"><label>Phone</label><input class="input" id="prPhone" value="${esc(p.phone)}" /></div>
-          <div class="form-group"><label>City / Address</label><input class="input" id="prAddr" value="${esc(p.address)}" /></div>
+          <div class="form-group"><label>Full Name *</label><input class="input" id="prName" value="${esc(p.name)}" placeholder="Apna naam" /></div>
+          <div class="form-group"><label>Email ID (Login Email)</label><input class="input" id="prEmail" value="${esc(p.email || currentUser.email || "")}" readonly /></div>
         </div>
-        <button class="btn btn-green" onclick="window.saveProfile()">Save Profile &amp; Sync</button>`;
+        <div class="form-group"><label>Mobile Number *</label><input class="input" id="prPhone" type="tel" value="${esc(p.phone)}" placeholder="e.g. 9876543210" /></div>
+        <div class="form-group"><label>Full Address *</label><textarea class="input" id="prAddr" placeholder="House No, Colony, City, Pincode">${esc(p.address)}</textarea></div>
+        <button class="btn btn-green" id="saveProfBtn" onclick="window.saveProfile()"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>`;
     } else if (accTab === "addresses") {
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:17px; font-weight:800;">Saved Addresses</h3>
           <button class="btn btn-green btn-sm" onclick="window.openAddressModal()">Edit Address</button>
         </div>
-        ${local.addresses.map(a => `<div class="card" style="background:#fbf6f0;"><strong>${esc(a.name)}</strong> (${esc(a.phone)})<p style="font-size:13px; color:#4b3527; margin-top:4px;">${esc(a.text)}</p></div>`).join("")}`;
+        ${local.addresses.length
+          ? local.addresses.map(a => `<div class="card" style="background:#fbf6f0;"><strong>${esc(a.name)}</strong> (${esc(a.phone)})<p style="font-size:13px; color:#4b3527; margin-top:4px;">${esc(a.text)}</p></div>`).join("")
+          : `<div class="empty">Koi address saved nahi hai. "Edit Address" par click karke add karein.</div>`}`;
     } else if (accTab === "refer") {
       const code = "ATTA" + (p.name || "REF").replace(/\s+/g, "").slice(0, 4).toUpperCase();
       const share = encodeURIComponent(`Use my code ${code} on Trishakti Bhog and get ₹50 bonus cashback on fresh chakki atta!`);
@@ -1866,27 +2326,41 @@
     }
   }
   window.saveProfile = async () => {
-    local.profile = {
-      name: document.getElementById("prName").value.trim() || "Customer",
-      email: document.getElementById("prEmail").value.trim(),
-      phone: document.getElementById("prPhone").value.trim(),
-      address: document.getElementById("prAddr").value.trim()
-    };
-    local.addresses[0] = { label: "Home", name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
-    saveLocal();
+    if (!currentUser) return window.openAuthModal("login", false);
+    const name = document.getElementById("prName").value.trim();
+    const phone = document.getElementById("prPhone").value.trim();
+    const address = document.getElementById("prAddr").value.trim();
+    if (!name || !phone || !address) return toast("Name, Mobile aur Address zaroori hain!", "warn");
+
+    const btn = document.getElementById("saveProfBtn");
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+
     try {
-      const key = "cust_" + (local.profile.phone.replace(/\D/g, "") || Date.now());
-      await set(ref(db, `customers/${key}`), {
-        name: local.profile.name, phone: local.profile.phone, city: local.profile.address.slice(0, 40),
-        orders: getMyOrdersList().length, wallet: getWalletBalance(), status: "Active"
-      });
-    } catch {}
-    toast("Profile saved & synced!");
-    renderAll();
-  };
-  window.resetLocalProfile = () => {
-    if (!confirm("Local cart & profile reset karein?")) return;
-    localStorage.clear(); location.reload();
+      const updated = {
+        uid: currentUser.uid,
+        name,
+        email: currentUser.email || local.profile.email || "",
+        phone,
+        address,
+        city: address.slice(0, 40),
+        orders: getMyOrdersList().length,
+        wallet: getWalletBalance(),
+        status: "Active",
+        updatedAt: new Date().toISOString()
+      };
+      await update(ref(db, `customers/${currentUser.uid}`), updated);
+      store.customers[currentUser.uid] = { ...(store.customers[currentUser.uid] || {}), ...updated };
+      local.profile = { name, email: updated.email, phone, address };
+      local.addresses = [{ label: "Home", name, phone, text: address }];
+      toast("Profile successfully update ho gaya!");
+      renderAll();
+      renderAccount();
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save Changes`;
+      toast("Save failed: " + err.message, "err");
+    }
   };
 
   // ======= CONTACT =======
@@ -1914,12 +2388,14 @@
     } else {
       store.products = val.products || {};
       store.categories = val.categories || {};
+      store.customers = val.customers || {};
       store.orders = val.orders || {};
       store.walletTransactions = val.walletTransactions || {};
       store.offers = val.offers || {};
       store.coupons = val.coupons || {};
       store.reviews = val.reviews || {};
       if (val.settings) store.settings = { ...store.settings, ...val.settings };
+      syncProfileFromStore();
     }
     renderAll();
   }, (err) => {
