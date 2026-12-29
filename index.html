@@ -1,4 +1,4 @@
-html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -376,6 +376,31 @@ html
     .price-now { font-size: 17px; font-weight: 800; color: var(--green-dark); }
     .price-mrp { font-size: 12px; color: #9c887a; text-decoration: line-through; }
 
+    /* Product Action Buttons (Add + Buy) */
+    .prod-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .prod-actions .btn {
+      padding: 7px 6px;
+      font-size: 12px;
+      gap: 4px;
+      white-space: nowrap;
+      height: 34px;
+    }
+    .prod-actions .qty-stepper {
+      height: 34px;
+    }
+    .prod-actions .qty-stepper button {
+      width: 26px;
+      font-size: 14px;
+    }
+    .prod-actions .qty-stepper span {
+      padding: 0 4px;
+      font-size: 12.5px;
+    }
+
     .qty-stepper {
       display: flex; align-items: center; justify-content: space-between;
       border: 1.5px solid var(--green); border-radius: 9px; overflow: hidden; height: 36px;
@@ -386,6 +411,82 @@ html
       width: 34px; height: 100%; font-size: 15px; font-weight: 800; cursor: pointer;
     }
     .qty-stepper span { font-size: 13.5px; font-weight: 800; color: var(--green-dark); padding: 0 10px; }
+
+    /* Order Product Thumbnails (My Orders & Track Order) */
+    .ord-prods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 8px 0 4px;
+    }
+    .ord-prod-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fbf6f0;
+      border: 1px solid #e5d5c5;
+      border-radius: 10px;
+      padding: 5px 10px 5px 5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      max-width: 100%;
+    }
+    .ord-prod-chip.on-tinted {
+      background: #fff;
+    }
+    .ord-prod-chip:hover {
+      border-color: var(--green);
+      background: #f8ede3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(67, 32, 14, 0.08);
+    }
+    .ord-prod-img-box {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #dcc2a8;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .ord-prod-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ord-qty-pill {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+    .ord-prod-info {
+      min-width: 0;
+    }
+    .ord-prod-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 185px;
+    }
+    .ord-prod-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
 
     /* Product Details Layout */
     .pdp-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
@@ -430,6 +531,13 @@ html
     }
     .m-dot.done { background: #8b4513; border: 2px solid #8b4513; color: #fff; }
     .m-dot.free { background: #f5b82e; border: 2px solid #b4690e; color: #2c1608; font-size: 11px; }
+
+    .w-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px;
+      border-radius: 10px; margin-left: 6px; vertical-align: middle;
+    }
+    .w-tag.used { background: #fee2e2; color: #b91c1c; }
+    .w-tag.credit { background: #ecdfcf; color: #5c2d12; }
 
     /* Offer Banner */
     .golden-offer {
@@ -574,11 +682,15 @@ html
       .header-inner { flex-wrap: wrap; gap: 8px; }
       .search-bar { order: 3; width: 100%; max-width: none; }
       .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .prod-actions { gap: 5px; }
+      .prod-actions .btn { font-size: 11.5px; padding: 6px 4px; }
+      .prod-actions .qty-stepper button { width: 22px; }
       .timeline { grid-template-columns: 1fr 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .bottom-nav { display: flex; }
       .subnav { display: none; }
       .wallet-pill span.wl-txt { display: none; }
+      .ord-prod-name { max-width: 145px; }
     }
   </style>
 </head>
@@ -769,9 +881,9 @@ html
         <div style="display:flex; justify-content:space-between; align-items:center; background:#fbf0e4; border:1px solid #dfc09f; border-radius:11px; padding:10px 13px; margin-top:12px;">
           <div>
             <strong style="font-size:13px;"><i class="fa-solid fa-wallet" style="color:var(--green);"></i> Use Wallet Balance</strong>
-            <div style="font-size:11.5px; color:#6b3410;">Available: <span id="chkWalletAvail">₹0</span></div>
+            <div style="font-size:11.5px; color:#6b3410;">Available: <span id="chkWalletAvail">₹0</span> <span id="chkWalletNote"></span></div>
           </div>
-          <input type="checkbox" id="useWalletChk" style="width:19px; height:19px; accent-color:var(--green);" onchange="window.renderCheckout()" />
+          <input type="checkbox" id="useWalletChk" style="width:19px; height:19px; accent-color:var(--green);" onchange="window.toggleUseWallet(this.checked)" />
         </div>
       </div>
 
@@ -791,7 +903,7 @@ html
       <div>
         <div style="font-size:12.5px; opacity:0.9;">Available Wallet Balance</div>
         <div style="font-size:34px; font-weight:800; margin:4px 0;" id="walletBigBal">₹0</div>
-        <div style="font-size:12px; opacity:0.9;">Earn 5% shopping cashback on every delivered order!</div>
+        <div style="font-size:12px; opacity:0.9;">Earn 5% shopping cashback on every online / COD payment!</div>
       </div>
       <button class="btn btn-gold" onclick="window.goPage('cart')"><i class="fa-solid fa-cart-shopping"></i> Use Wallet</button>
     </div>
@@ -1067,6 +1179,7 @@ html
   let isSigningUp = false;
   let pendingCheckoutAfterAuth = false;
   let authMode = "login"; // "login" | "signup"
+  let useWalletState = true; // Auto-use wallet balance on checkout by default
 
   const emptyProfile = () => ({ name: "", email: "", phone: "", address: "" });
 
@@ -1163,6 +1276,92 @@ html
     };
   }
 
+  // ======= ORDER ITEMS RESOLVER (SUPPORTS NEW & OLD ORDERS) =======
+  function findProductByName(name) {
+    const q = String(name || "").trim().toLowerCase();
+    if (!q) return null;
+    const entries = Object.entries(store.products || {});
+    const exact = entries.find(([, p]) => String(p.name || "").trim().toLowerCase() === q);
+    if (exact) return exact;
+    const partial = entries.find(([, p]) => {
+      const pn = String(p.name || "").trim().toLowerCase();
+      return pn && (pn.includes(q) || q.includes(pn));
+    });
+    return partial || null;
+  }
+
+  function resolveOrderItems(order) {
+    const rawList = order?.orderItems
+      ? (Array.isArray(order.orderItems) ? order.orderItems : Object.values(order.orderItems))
+      : [];
+
+    if (rawList.length > 0) {
+      return rawList.map(it => {
+        const directProd = it.id && store.products[it.id] ? [it.id, store.products[it.id]] : findProductByName(it.name);
+        return {
+          id: directProd ? directProd[0] : (it.id || ""),
+          name: it.name || directProd?.[1]?.name || "Product",
+          qty: Number(it.qty || 1),
+          price: Number(it.price || directProd?.[1]?.price || 0),
+          image: directProd?.[1]?.image || it.image || FALLBACK_IMG
+        };
+      });
+    }
+
+    // Parse legacy string format: "Product Name x2, Other Product x1"
+    const txt = String(order?.items || "").trim();
+    if (!txt) return [];
+    return txt.split(",").map(part => {
+      const cleaned = part.trim();
+      if (!cleaned) return null;
+      const m = cleaned.match(/^(.*?)(?:\s*[x×]\s*(\d+))?$/i);
+      const name = (m ? m[1] : cleaned).trim();
+      const qty = m && m[2] ? Number(m[2]) : 1;
+      const match = findProductByName(name);
+      return {
+        id: match ? match[0] : "",
+        name: match ? match[1].name : name,
+        qty,
+        price: match ? Number(match[1].price || 0) : 0,
+        image: match?.[1]?.image || FALLBACK_IMG
+      };
+    }).filter(Boolean);
+  }
+
+  window.openProductByRef = (id, name) => {
+    if (id && store.products[id]) return window.openProduct(id);
+    const match = findProductByName(name);
+    if (match) return window.openProduct(match[0]);
+    toast("Ye product abhi store me uplabdh nahi hai.", "warn");
+  };
+
+  function orderItemsThumbsHtml(order, onTinted = false) {
+    const items = resolveOrderItems(order);
+    if (!items.length) return `<div style="font-size:12.5px; color:#4b3527;">${esc(order?.items || "")}</div>`;
+    return `
+      <div class="ord-prods">
+        ${items.map(it => `
+          <div class="ord-prod-chip ${onTinted ? "on-tinted" : ""}"
+               data-pid="${esc(it.id)}"
+               data-pname="${esc(it.name)}"
+               onclick="window.openProductByRef(this.dataset.pid, this.dataset.pname)"
+               title="${esc(it.name)} — Click karke product dekhein">
+            <div class="ord-prod-img-box">
+              <img src="${esc(it.image || FALLBACK_IMG)}" alt="${esc(it.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+              <span class="ord-qty-pill">x${it.qty}</span>
+            </div>
+            <div class="ord-prod-info">
+              <div class="ord-prod-name">${esc(it.name)}</div>
+              <div class="ord-prod-sub">
+                ${it.price > 0 ? `<span>${inr(it.price)}</span> • ` : ""}
+                <span style="color:var(--green); font-weight:700;">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:9px;"></i></span>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+  }
+
   // ======= SYNC PROFILE FROM FIREBASE =======
   function syncProfileFromStore() {
     if (!currentUser) {
@@ -1195,18 +1394,25 @@ html
     const uid = currentUser.uid;
     const em = (local.profile.email || currentUser.email || "").trim().toLowerCase();
     const nm = (local.profile.name || "").trim().toLowerCase();
+    const ph = (local.profile.phone || "").replace(/\D/g, "");
     const all = Object.values(store.walletTransactions || {});
     return all.filter(t => {
       if (t.userId && t.userId === uid) return true;
       if (em && (t.email || "").trim().toLowerCase() === em) return true;
       if (!t.userId && !t.email && nm && (t.customer || "").trim().toLowerCase() === nm) return true;
+      if (!t.userId && !t.email && ph && (t.phone || "").replace(/\D/g, "") === ph) return true;
       return false;
     });
   }
   function getWalletBalance() {
+    if (!currentUser) return 0;
     const txns = getCustomerTxns();
-    const bal = txns.reduce((a, t) => a + (t.type === "Debit" ? -Number(t.amount || 0) : Number(t.amount || 0)), 0);
-    return Math.max(0, bal);
+    if (txns.length > 0) {
+      const bal = txns.reduce((a, t) => a + (t.type === "Debit" ? -Number(t.amount || 0) : Number(t.amount || 0)), 0);
+      return Math.max(0, bal);
+    }
+    // Fallback if admin directly set wallet amount on customers/{uid}/wallet
+    return Math.max(0, Number(store.customers?.[currentUser.uid]?.wallet || 0));
   }
 
   // ======= AUTH FORM HTML (REUSABLE IN ACCOUNT PAGE & MODAL) =======
@@ -1362,6 +1568,7 @@ html
 
       if (pendingCheckoutAfterAuth) {
         pendingCheckoutAfterAuth = false;
+        useWalletState = true;
         window.goPage("checkout");
       }
     } catch (err) {
@@ -1397,6 +1604,7 @@ html
 
       if (pendingCheckoutAfterAuth) {
         pendingCheckoutAfterAuth = false;
+        useWalletState = true;
         window.goPage("checkout");
       }
     } catch (err) {
@@ -1585,7 +1793,7 @@ html
     window.fbq('track', 'PageView');
   }
 
-  // ======= PRODUCT CARD HTML =======
+  // ======= PRODUCT CARD HTML (ADD + BUY BUTTONS) =======
   function productCardHtml(id, p) {
     const mrp = Number(p.mrp || p.price);
     const price = Number(p.price || 0);
@@ -1604,12 +1812,27 @@ html
           <span class="price-now">${inr(price)}</span>
           ${mrp > price ? `<span class="price-mrp">${inr(mrp)}</span>` : ""}
         </div>
-        ${qty > 0
-          ? `<div class="qty-stepper"><button onclick="window.updateCart('${esc(id)}', -1)">−</button><span>${qty}</span><button onclick="window.updateCart('${esc(id)}', 1)">+</button></div>`
-          : `<button class="btn btn-green btn-sm btn-block" onclick="window.updateCart('${esc(id)}', 1)"><i class="fa-solid fa-plus"></i> Add</button>`
-        }
+        <div class="prod-actions">
+          ${qty > 0
+            ? `<div class="qty-stepper"><button onclick="window.updateCart('${esc(id)}', -1)">−</button><span>${qty}</span><button onclick="window.updateCart('${esc(id)}', 1)">+</button></div>`
+            : `<button class="btn btn-green btn-sm" onclick="window.updateCart('${esc(id)}', 1)"><i class="fa-solid fa-plus"></i> Add</button>`
+          }
+          <button class="btn btn-gold btn-sm" onclick="window.buyNow('${esc(id)}')"><i class="fa-solid fa-bolt"></i> Buy</button>
+        </div>
       </div>`;
   }
+
+  // Direct Buy Now from product card
+  window.buyNow = (id) => {
+    if (!local.cart[id]) {
+      local.cart[id] = 1;
+      saveLocal();
+      updateHeaderStats();
+      renderHome();
+      window.renderAllProducts();
+    }
+    window.goCheckout();
+  };
 
   function activeProducts() {
     return Object.entries(store.products || {}).filter(([, p]) => (p.status || "Active") !== "Inactive");
@@ -1770,7 +1993,7 @@ html
     const walletAvail = getWalletBalance();
     const walletUsed = useWallet ? Math.min(walletAvail, afterDisc) : 0;
     const total = Math.max(0, afterDisc - walletUsed);
-    return { items, subtotal, delivery, discount, walletUsed, total, freeAbove };
+    return { items, subtotal, delivery, discount, walletUsed, walletAvail, total, freeAbove };
   }
 
   window.applyCoupon = () => {
@@ -1820,13 +2043,19 @@ html
     `;
   };
 
-  // ======= CHECKOUT & PLACE ORDER (WRITES TO FIREBASE) =======
+  // ======= CHECKOUT & PLACE ORDER (WITH AUTO WALLET DEDUCT) =======
+  window.toggleUseWallet = (checked) => {
+    useWalletState = !!checked;
+    window.renderCheckout();
+  };
+
   window.goCheckout = () => {
     if (!Object.keys(local.cart).length) return toast("Pehle cart me product add karein!", "warn");
     if (!currentUser) {
       toast("Order place karne ke liye Login ya Account banayein!", "warn");
       return window.openAuthModal("login", true);
     }
+    useWalletState = true; // Auto-apply wallet whenever entering checkout
     window.goPage("checkout");
   };
 
@@ -1861,9 +2090,23 @@ html
         <div><div>${esc(m.name)}</div><div style="font-size:11px; color:#786254; font-weight:500;">${esc(m.sub)}</div></div>
       </div>`).join("");
 
-    const useW = document.getElementById("useWalletChk").checked;
-    document.getElementById("chkWalletAvail").textContent = inr(getWalletBalance());
-    const t = calcTotals(useW);
+    const walletAvail = getWalletBalance();
+    const chk = document.getElementById("useWalletChk");
+    const shouldUseWallet = walletAvail > 0 && useWalletState;
+    chk.checked = shouldUseWallet;
+    chk.disabled = walletAvail <= 0;
+
+    document.getElementById("chkWalletAvail").textContent = inr(walletAvail);
+    const t = calcTotals(shouldUseWallet);
+
+    const noteEl = document.getElementById("chkWalletNote");
+    if (t.walletUsed > 0) {
+      noteEl.innerHTML = `• <strong>${inr(t.walletUsed)} auto-deduct hoga</strong>`;
+    } else if (walletAvail <= 0) {
+      noteEl.innerHTML = `• Balance nahi hai`;
+    } else {
+      noteEl.innerHTML = ``;
+    }
 
     document.getElementById("chkItemsMini").innerHTML = t.items.map(it => `
       <div style="display:flex; align-items:center; gap:9px; padding:6px 0; border-bottom:1px solid #f2e8de;">
@@ -1876,10 +2119,17 @@ html
       <div class="sum-line"><span>Subtotal</span><strong>${inr(t.subtotal)}</strong></div>
       <div class="sum-line"><span>Delivery</span><strong>${t.delivery === 0 ? "FREE" : inr(t.delivery)}</strong></div>
       ${t.discount > 0 ? `<div class="sum-line" style="color:#7c3a14;"><span>Coupon Discount</span><strong>− ${inr(t.discount)}</strong></div>` : ""}
-      ${t.walletUsed > 0 ? `<div class="sum-line" style="color:#7c3a14;"><span>Wallet Used</span><strong>− ${inr(t.walletUsed)}</strong></div>` : ""}
+      ${t.walletUsed > 0 ? `<div class="sum-line" style="color:#b91c1c;"><span>Wallet Auto-Deduct</span><strong>− ${inr(t.walletUsed)}</strong></div>` : ""}
       <div class="sum-line total"><span>Total Payable</span><span>${inr(t.total)}</span></div>`;
 
-    document.getElementById("placeOrderBtn").textContent = selectedPay === "COD" ? `Place Order (${inr(t.total)} COD)` : `Pay Now ${inr(t.total)}`;
+    const btn = document.getElementById("placeOrderBtn");
+    if (t.total === 0 && t.walletUsed > 0) {
+      btn.textContent = `Place Order (Paid by Wallet ${inr(t.walletUsed)})`;
+    } else if (selectedPay === "COD") {
+      btn.textContent = `Place Order (${inr(t.total)} COD)`;
+    } else {
+      btn.textContent = `Pay Now ${inr(t.total)}`;
+    }
   };
   window.selectPay = (m) => { selectedPay = m; window.renderCheckout(); };
 
@@ -1920,7 +2170,7 @@ html
       toast("Order place karne ke liye Login ya Account banayein!", "warn");
       return window.openAuthModal("login", true);
     }
-    const useW = document.getElementById("useWalletChk").checked;
+    const useW = getWalletBalance() > 0 && useWalletState;
     const t = calcTotals(useW);
     if (!t.items.length) return toast("Cart is empty", "warn");
     const addr = local.addresses[0] || { name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
@@ -1928,8 +2178,20 @@ html
       toast("Pehle apna delivery address aur mobile number add karein!", "warn");
       return window.openAddressModal();
     }
+
     const orderNo = "#ORD" + Math.floor(10000 + Math.random() * 89999);
     const itemsText = t.items.map(i => `${i.name} x${i.qty}`).join(", ");
+    const orderItems = t.items.map(i => ({
+      id: i.id,
+      name: i.name,
+      image: i.image || "",
+      qty: Number(i.qty || 1),
+      price: Number(i.price || 0)
+    }));
+    const payLabel = t.total === 0 && t.walletUsed > 0
+      ? "Wallet"
+      : (t.walletUsed > 0 ? `${selectedPay} + Wallet` : selectedPay);
+
     const orderObj = {
       orderNo,
       userId: currentUser.uid,
@@ -1938,12 +2200,13 @@ html
       phone: addr.phone || "",
       address: addr.text || "",
       items: itemsText,
+      orderItems,
       amount: t.total,
       subtotal: t.subtotal,
       deliveryCharge: t.delivery,
       discount: t.discount,
       walletUsed: t.walletUsed,
-      payment: selectedPay,
+      payment: payLabel,
       status: "Pending",
       date: new Date().toISOString()
     };
@@ -1964,49 +2227,105 @@ html
         }
       }
 
-      // Wallet transactions (debit if used + 5% cashback reward!)
-      if (t.walletUsed > 0) {
-        await set(push(ref(db, "walletTransactions")), {
-          userId: currentUser.uid, email: orderObj.email,
-          customer: orderObj.customer, type: "Debit", desc: `Used on ${orderNo}`, amount: t.walletUsed, date: new Date().toISOString()
-        });
-      }
-      const cashback = Math.round(t.subtotal * 0.05);
-      if (cashback > 0) {
-        await set(push(ref(db, "walletTransactions")), {
-          userId: currentUser.uid, email: orderObj.email,
-          customer: orderObj.customer, type: "Credit", desc: `Cashback ${orderNo}`, amount: cashback, date: new Date().toISOString()
-        });
+      // Check existing txns BEFORE pushing new ones
+      const prevTxns = getCustomerTxns();
+      const prevBal = getWalletBalance();
+      const nowIso = new Date().toISOString();
+
+      // If balance existed only on customers/{uid}/wallet without txn history, record opening credit first
+      if (t.walletUsed > 0 && prevTxns.length === 0 && prevBal > 0) {
+        const openRef = push(ref(db, "walletTransactions"));
+        const openTxn = {
+          userId: currentUser.uid,
+          email: orderObj.email,
+          phone: orderObj.phone,
+          customer: orderObj.customer,
+          type: "Credit",
+          desc: "Opening Wallet Balance",
+          amount: prevBal,
+          date: new Date(Date.now() - 1000).toISOString()
+        };
+        await set(openRef, openTxn);
+        store.walletTransactions[openRef.key] = openTxn;
       }
 
-      // Update customer stats in Firebase
+      // Wallet Debit (auto-deduct used amount)
+      if (t.walletUsed > 0) {
+        const debRef = push(ref(db, "walletTransactions"));
+        const debTxn = {
+          userId: currentUser.uid,
+          email: orderObj.email,
+          phone: orderObj.phone,
+          customer: orderObj.customer,
+          orderNo,
+          type: "Debit",
+          status: "Used",
+          desc: `Used on Order ${orderNo}`,
+          amount: t.walletUsed,
+          date: nowIso
+        };
+        await set(debRef, debTxn);
+        store.walletTransactions[debRef.key] = debTxn;
+      }
+
+      // 5% cashback ONLY on fresh amount paid outside wallet (excludes delivery)
+      const freshPaidForCashback = Math.max(0, t.subtotal - t.discount - t.walletUsed);
+      const cashback = Math.round(freshPaidForCashback * 0.05);
+      if (cashback > 0) {
+        const crRef = push(ref(db, "walletTransactions"));
+        const crTxn = {
+          userId: currentUser.uid,
+          email: orderObj.email,
+          phone: orderObj.phone,
+          customer: orderObj.customer,
+          orderNo,
+          type: "Credit",
+          status: "Cashback",
+          desc: `Cashback on Order ${orderNo}`,
+          amount: cashback,
+          date: new Date(Date.now() + 1000).toISOString()
+        };
+        await set(crRef, crTxn);
+        store.walletTransactions[crRef.key] = crTxn;
+      }
+
+      // Update customer wallet balance & orders count in Firebase
+      const newWalletBal = Math.max(0, prevBal - t.walletUsed + cashback);
       try {
         await update(ref(db, `customers/${currentUser.uid}`), {
           orders: getMyOrdersList().length + 1,
-          wallet: Math.max(0, getWalletBalance() - t.walletUsed + cashback)
+          wallet: newWalletBal
         });
+        if (!store.customers[currentUser.uid]) store.customers[currentUser.uid] = {};
+        store.customers[currentUser.uid].wallet = newWalletBal;
       } catch {}
 
       // Clear cart
       local.myOrderIds.unshift(orderNo);
       local.cart = {}; local.coupon = null;
+      useWalletState = true;
       saveLocal();
       btn.disabled = false;
 
       const waNum = (store.settings?.whatsapp?.phone || "919876543210").replace(/\D/g, "");
-      const waMsg = encodeURIComponent(`Namaste! Mera order ${orderNo} confirm karein.\nItems: ${itemsText}\nTotal: ₹${t.total}\nAddress: ${addr.text}`);
+      const waMsg = encodeURIComponent(`Namaste! Mera order ${orderNo} confirm karein.\nItems: ${itemsText}\nWallet Used: ₹${t.walletUsed}\nTotal Payable: ₹${t.total}\nAddress: ${addr.text}`);
 
       window.openModal("🎉 Order Placed Successfully!", `
         <div style="text-align:center;">
           <div style="width:68px; height:68px; border-radius:50%; background:#f3e3d3; color:#6b3410; display:inline-flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:10px;"><i class="fa-solid fa-check"></i></div>
           <h3 style="font-size:20px; font-weight:800;">Order ${esc(orderNo)}</h3>
-          <p style="font-size:13px; color:#5e493b; margin:6px 0 12px;">Aapka order Admin Panel me receive ho gaya hai! ${cashback > 0 ? `<br><strong>+₹${cashback} Wallet Cashback earned!</strong>` : ""}</p>
+          <p style="font-size:13px; color:#5e493b; margin:6px 0 12px;">
+            Aapka order Admin Panel me receive ho gaya hai!
+            ${t.walletUsed > 0 ? `<br><strong style="color:#b91c1c;">− ${inr(t.walletUsed)} Wallet se deduct ho gaya hai!</strong>` : ""}
+            ${cashback > 0 ? `<br><strong style="color:#8b4513;">+ ${inr(cashback)} Wallet Cashback earned!</strong>` : ""}
+            <br><span style="font-size:12px; color:#786254;">Remaining Wallet Balance: <strong>${inr(newWalletBal)}</strong></span>
+          </p>
           <a class="btn btn-green btn-block" href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" style="text-decoration:none; margin-bottom:8px;">
             <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp
           </a>
         </div>
-      `, `<button class="btn btn-outline" onclick="window.closeModal(); window.goPage('orders')">View My Orders</button>
-          <button class="btn btn-gold" onclick="window.closeModal(); document.getElementById('trackInput').value='${orderNo}'; window.goPage('track'); window.trackOrderNow()">Track Order</button>`);
+      `, `<button class="btn btn-outline" onclick="window.closeModal(); window.goPage('wallet')">Wallet History</button>
+          <button class="btn btn-gold" onclick="window.closeModal(); window.goPage('orders')">View My Orders</button>`);
       renderAll();
     } catch (err) {
       toast("Order failed: " + err.message, "err");
@@ -2044,11 +2363,20 @@ html
       return;
     }
     const txns = [...getCustomerTxns()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    document.getElementById("walletHistoryBox").innerHTML = txns.length ? txns.map(t => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed #e5d5c5;">
-        <div><strong style="font-size:13px;">${esc(t.desc)}</strong><div style="font-size:11px; color:#786254;">${fmtDate(t.date)}</div></div>
-        <strong style="color:${t.type === "Debit" ? "#b91c1c" : "#8b4513"};">${t.type === "Debit" ? "−" : "+"} ${inr(t.amount)}</strong>
-      </div>`).join("") : `<div class="empty">No wallet transactions yet.</div>`;
+    document.getElementById("walletHistoryBox").innerHTML = txns.length ? txns.map(t => {
+      const isDebit = t.type === "Debit";
+      return `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed #e5d5c5; gap:8px;">
+        <div>
+          <strong style="font-size:13px;">${esc(t.desc || (isDebit ? "Wallet Used" : "Wallet Credit"))}</strong>
+          <span class="w-tag ${isDebit ? "used" : "credit"}">${isDebit ? "Used" : (t.status || "Added")}</span>
+          <div style="font-size:11px; color:#786254;">${fmtDate(t.date)}</div>
+        </div>
+        <strong style="color:${isDebit ? "#b91c1c" : "#8b4513"}; white-space:nowrap;">${isDebit ? "−" : "+"} ${inr(t.amount)}</strong>
+      </div>`;
+    }).join("") : (bal > 0
+      ? `<div style="padding:10px 0; font-size:13px; color:#5e493b;">Current Balance: <strong>${inr(bal)}</strong><div style="font-size:11.5px; color:#786254; margin-top:4px;">Order place karne ke baad deduction history yahan show hogi.</div></div>`
+      : `<div class="empty">No wallet transactions yet.</div>`);
   }
   function renderScheme() {
     const firstOff = Object.values(store.offers || {})[0];
@@ -2062,7 +2390,7 @@ html
     renderMonthDots("schemeDots", m);
   }
 
-  // ======= MY ORDERS (PER CUSTOMER) =======
+  // ======= MY ORDERS (PER CUSTOMER + CLICKABLE PRODUCT IMAGES) =======
   function getMyOrdersList() {
     if (!currentUser) return [];
     const uid = currentUser.uid;
@@ -2095,13 +2423,14 @@ html
     let list = getMyOrdersList();
     if (orderFilter !== "All") list = list.filter(o => o.status === orderFilter);
     document.getElementById("myOrdersList").innerHTML = list.length ? list.map(o => `
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
-        <div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px;">
           <strong style="font-size:15px;">Order ${esc(o.orderNo || "")}</strong>
           <div style="font-size:12px; color:#786254; margin:2px 0;">${fmtDate(o.date)} • ${esc(o.payment || "COD")}</div>
-          <div style="font-size:12.5px; color:#4b3527;">${esc(o.items || "")}</div>
+          ${orderItemsThumbsHtml(o, false)}
+          ${Number(o.walletUsed || 0) > 0 ? `<div style="font-size:11.5px; color:#b91c1c; font-weight:700; margin-top:4px;"><i class="fa-solid fa-wallet"></i> Wallet Used: ${inr(o.walletUsed)}</div>` : ""}
         </div>
-        <div style="text-align:right;">
+        <div style="text-align:right; margin-left:auto;">
           <span class="badge ${statusCls(o.status)}">${esc(o.status || "Pending")}</span>
           <div style="font-size:18px; font-weight:800; margin:5px 0;">${inr(o.amount)}</div>
           <button class="btn btn-outline btn-sm" onclick="document.getElementById('trackInput').value='${esc(o.orderNo || "")}'; window.goPage('track'); window.trackOrderNow()">Track →</button>
@@ -2221,7 +2550,7 @@ html
       </div>`).join("") || `<div class="card empty">No coupons right now.</div>`;
   }
 
-  // ======= TRACK ORDER =======
+  // ======= TRACK ORDER (WITH CLICKABLE PRODUCT IMAGES) =======
   window.trackOrderNow = () => {
     const q = document.getElementById("trackInput").value.trim().toLowerCase().replace(/^#/, "");
     const out = document.getElementById("trackResult");
@@ -2235,9 +2564,16 @@ html
     const step = st.includes("deliv") ? 4 : st.includes("out") ? 3 : st.includes("proc") ? 2 : 1;
     out.innerHTML = `
       <div style="background:#fbf4ec; border:1px solid #dcc2a8; border-radius:12px; padding:14px;">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <div><strong>Order ${esc(found.orderNo)}</strong> • ${esc(found.customer)}<div style="font-size:12px; color:#786254;">${esc(found.items)}</div></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>Order ${esc(found.orderNo)}</strong> • ${esc(found.customer)}
+            <div style="font-size:11.5px; color:#786254; margin-top:2px;">${fmtDate(found.date)} • ${esc(found.payment || "COD")}</div>
+          </div>
           <div><span class="badge ${statusCls(found.status)}">${esc(found.status)}</span> <strong>${inr(found.amount)}</strong></div>
+        </div>
+        <div style="margin-top:8px;">
+          <div style="font-size:11.5px; font-weight:700; color:#5e493b;">Ordered Products (image par click karke product dekhein):</div>
+          ${orderItemsThumbsHtml(found, true)}
         </div>
         <div class="timeline">
           <div class="tl-step ${step >= 1 ? "done" : ""}"><i class="fa-solid fa-clipboard-check"></i><strong>Order Placed</strong><span>${fmtDate(found.date)}</span></div>
