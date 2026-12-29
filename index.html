@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trishakti Bhog — Online Atta Store</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --green-dark: #43200e;
+      --green: #8b4513;
+      --green-hover: #6d340d;
+      --green-soft: #f8ede3;
+      --gold: #f5b82e;
+      --gold-dark: #d99b10;
+      --bg: #faf5ef;
+      --card: #ffffff;
+      --text: #2c1a10;
+      --muted: #786254;
+      --border: #e7d9cc;
+      --danger: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 3px 14px rgba(67, 32, 14, 0.08);
+      --maxw: 1220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 74px;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbb29b; border-radius: 10px; }
+
+    /* ===== TOP HEADER ===== */
+    .top-strip {
+      background: var(--green-dark);
+      color: #f8e7d5;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 10px rgba(67, 32, 14, 0.06);
+    }
+    .header-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #5c2c16, #9c5221);
+      color: #ffd45c;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; overflow: hidden;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-txt strong { display: block; font-size: 17px; font-weight: 800; color: var(--green-dark); line-height: 1.05; }
+    .brand-txt span { font-size: 10px; color: #7c5338; font-weight: 600; }
+
+    .search-bar {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 9.5px 14px 9.5px 38px;
+      border-radius: 24px;
+      border: 1.5px solid #dfd0c0;
+      background: #fbf8f4;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-bar input:focus { border-color: var(--green); background: #fff; }
+    .search-bar i {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: #786254; font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: auto;
+    }
+    .icon-btn {
+      position: relative;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid #e0d1c2;
+      background: #fbf7f2;
+      color: var(--green-dark);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: var(--green-soft); }
+    .badge-dot {
+      position: absolute; top: -4px; right: -4px;
+      min-width: 19px; height: 19px; border-radius: 20px;
+      background: #dc2626; color: #fff;
+      font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 5px;
+    }
+    .wallet-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #6b3410, #a45724);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 22px;
+      font-size: 12px; font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(139, 69, 19, 0.25);
+    }
+
+    /* Desktop Sub Nav */
+    .subnav {
+      background: #f5ece3;
+      border-top: 1px solid #e7d9cc;
+    }
+    .subnav-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .nav-link {
+      border: none; background: transparent;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px; font-weight: 700;
+      color: #573926;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-link:hover { color: var(--green-dark); }
+    .nav-link.active { color: var(--green); border-bottom-color: var(--green); }
+
+    /* Container */
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px 26px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9.5px 16px; border-radius: 10px;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn-gold { background: var(--gold); color: #2c1608; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: #fff; color: #3a2518; border-color: #d5c2b0; }
+    .btn-outline:hover { background: #f9f3ed; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 6.5px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .input, select.input, textarea.input {
+      width: 100%; padding: 9.5px 12px;
+      border-radius: 10px; border: 1.5px solid #dcc9b8;
+      font-family: inherit; font-size: 13px; background: #fff; outline: none;
+    }
+    .input:focus { border-color: var(--green); }
+    textarea.input { resize: vertical; min-height: 76px; }
+
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 20px; font-weight: 800; color: var(--green-dark); }
+    .view-all {
+      border: none; background: transparent; color: var(--green);
+      font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 50%, rgba(255, 214, 130, 0.35), transparent 42%),
+        linear-gradient(115deg, #f9efe2 0%, #ebd1b0 48%, #c99763 100%);
+      border: 1px solid #dfc09d;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #43200e; color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 38px); font-weight: 800; color: #2d1609; line-height: 1.12; }
+    .hero p { font-size: 14.5px; color: #4e3220; font-weight: 600; margin: 10px 0 18px; }
+    .hero-art {
+      text-align: center;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-bag {
+      width: 210px; height: 210px; border-radius: 24px;
+      background: rgba(255,255,255,0.65);
+      border: 2px solid rgba(255,255,255,0.85);
+      box-shadow: 0 16px 35px rgba(67, 32, 14, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bag img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Features Strip */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex; align-items: center; gap: 11px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .feat-card:hover { transform: translateY(-2px); border-color: #cca888; }
+    .feat-ic {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--green-soft); color: var(--green);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .feat-card strong { display: block; font-size: 12.5px; color: #2c1a10; }
+    .feat-card span { font-size: 11px; color: var(--muted); }
+
+    /* Filter Chips */
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      border: 1.5px solid #dcc7b4; background: #fff; color: #4d3627;
+      padding: 6.5px 15px; border-radius: 22px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    /* Product Cards */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .prod-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex; flex-direction: column;
+      transition: all 0.16s;
+      position: relative;
+    }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(67, 32, 14, 0.11); border-color: #cca888; }
+    .disc-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: #8b4513; color: #fff;
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 12px; z-index: 2;
+    }
+    .prod-img-wrap {
+      width: 100%; aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      background: #fbf3e8;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .prod-card:hover .prod-img-wrap img { transform: scale(1.04); }
+    .prod-title { font-size: 14px; font-weight: 800; color: #2c1a10; cursor: pointer; margin-bottom: 2px; }
+    .prod-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .prod-price-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 10px; margin-top: auto; }
+    .price-now { font-size: 17px; font-weight: 800; color: var(--green-dark); }
+    .price-mrp { font-size: 12px; color: #9c887a; text-decoration: line-through; }
+
+    .qty-stepper {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid var(--green); border-radius: 9px; overflow: hidden; height: 36px;
+      background: #fcf3ea;
+    }
+    .qty-stepper button {
+      border: none; background: var(--green); color: #fff;
+      width: 34px; height: 100%; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .qty-stepper span { font-size: 13.5px; font-weight: 800; color: var(--green-dark); padding: 0 10px; }
+
+    /* Product Details Layout */
+    .pdp-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
+    .pdp-main-img {
+      width: 100%; aspect-ratio: 1 / 1; max-height: 430px;
+      border-radius: 16px; object-fit: cover; background: #fbf3e8; border: 1px solid var(--border);
+    }
+    .pdp-checks { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13px; font-weight: 600; color: #5c2d12; }
+    .pdp-checks i { color: #8b4513; margin-right: 6px; }
+
+    /* Cart & Checkout Layout */
+    .two-col { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 16px; align-items: start; }
+    .cart-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #efe4d8;
+    }
+    .cart-row:last-child { border-bottom: none; }
+    .cart-thumb { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; border: 1px solid #e5d5c5; flex-shrink: 0; }
+    .sum-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; color: #4b3527; }
+    .sum-line.total { font-size: 18px; font-weight: 800; color: #2c1a10; border-top: 1.5px solid #e5d5c5; margin-top: 8px; padding-top: 12px; }
+
+    /* Payment Options */
+    .pay-opt {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; border: 1.5px solid #e0d0c0; border-radius: 11px;
+      margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 700;
+    }
+    .pay-opt.selected { border-color: var(--green); background: #fbf0e4; color: var(--green-dark); }
+
+    /* Wallet */
+    .wallet-banner {
+      background: linear-gradient(125deg, #43200e, #9c5221);
+      color: #fff; border-radius: 16px; padding: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .month-dots { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .m-dot {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px dashed #ceb196; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #786254; background: #fff;
+    }
+    .m-dot.done { background: #8b4513; border: 2px solid #8b4513; color: #fff; }
+    .m-dot.free { background: #f5b82e; border: 2px solid #b4690e; color: #2c1608; font-size: 11px; }
+
+    /* Offer Banner */
+    .golden-offer {
+      background: linear-gradient(120deg, #fae8c8 0%, #ecc589 60%, #d49449 100%);
+      border: 1.5px solid #d9ab72;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .offer-51 {
+      background: #fff; border: 3px solid var(--green-dark); border-radius: 14px;
+      padding: 14px 18px; font-size: 28px; font-weight: 900; color: var(--green-dark);
+    }
+
+    /* Status Badges */
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .b-delivered { background: #ecdfcf; color: #4b230b; }
+    .b-processing { background: #ffedd5; color: #b45309; }
+    .b-pending { background: #f5ece3; color: #7c4a26; }
+    .b-cancelled { background: #fee2e2; color: #b91c1c; }
+
+    /* Account Layout */
+    .account-grid { display: grid; grid-template-columns: 230px 1fr; gap: 16px; }
+    .acc-menu button {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+      font-family: inherit; font-size: 13px; font-weight: 600; color: #4b3527;
+      cursor: pointer; text-align: left;
+    }
+    .acc-menu button:hover { background: #f6ede4; }
+    .acc-menu button.active { background: var(--green-soft); color: var(--green-dark); font-weight: 800; }
+
+    /* Track Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+    .tl-step {
+      text-align: center; padding: 14px 10px; border-radius: 12px;
+      background: #faf6f2; border: 1.5px solid #e5d6c7;
+    }
+    .tl-step.done { background: #fbf0e4; border-color: #8b4513; }
+    .tl-step i { font-size: 20px; color: #a89485; margin-bottom: 6px; display: block; }
+    .tl-step.done i { color: #8b4513; }
+    .tl-step strong { display: block; font-size: 12.5px; }
+    .tl-step span { font-size: 11px; color: var(--muted); }
+
+    /* Reviews */
+    .review-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .stars { color: #d98a12; font-size: 13px; }
+
+    /* Coupons Grid */
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .coupon-box {
+      background: linear-gradient(135deg, #fdf6ec, #f5e2c6);
+      border: 2px dashed #b77738; border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .coupon-code {
+      display: inline-block; background: #fff; border: 1px solid #a05d23;
+      padding: 5px 12px; border-radius: 8px; font-weight: 800; letter-spacing: 1px; color: #6b3410;
+    }
+
+    /* ImgBB Upload Box */
+    .upload-box {
+      border: 2px dashed #ceb196; border-radius: 11px; padding: 12px;
+      background: #fbf5ee; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .upload-prev {
+      width: 60px; height: 60px; border-radius: 10px; border: 1px solid #dfc7b0;
+      background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: #786254; font-size: 20px;
+    }
+    .upload-prev img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(44,26,16,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 500px;
+      max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(44,26,16,0.28);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 16px 18px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border); background: #faf4ee; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #4b3527; margin-bottom: 4px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; right: 16px; bottom: 80px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: #2c1a10; color: #fff; padding: 11px 16px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 8px 20px rgba(44,26,16,0.25);
+      border-left: 4px solid #c97b36; display: flex; align-items: center; gap: 8px;
+    }
+    .toast.err { border-left-color: #ef4444; }
+    .toast.warn { border-left-color: #f5b82e; }
+
+    /* Mobile Bottom Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; height: 62px;
+      background: #fff; border-top: 1px solid var(--border);
+      z-index: 950; justify-content: space-around; align-items: center;
+      box-shadow: 0 -2px 10px rgba(67,32,14,0.06);
+    }
+    .bnav-btn {
+      border: none; background: transparent; color: #786254;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .bnav-btn i { font-size: 17px; }
+    .bnav-btn.active { color: var(--green); }
+
+    /* Footer */
+    footer {
+      background: var(--green-dark); color: #f5e4d2;
+      padding: 24px 16px; margin-top: 26px; font-size: 12.5px;
+    }
+    .foot-inner {
+      max-width: var(--maxw); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Empty */
+    .empty { text-align: center; padding: 34px 16px; color: var(--muted); }
+    .empty i { font-size: 32px; color: #d6c3b0; margin-bottom: 8px; display: block; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .features-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pdp-grid, .two-col, .account-grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-bag { width: 170px; height: 170px; }
+    }
+    @media (max-width: 680px) {
+      .header-inner { flex-wrap: wrap; gap: 8px; }
+      .search-bar { order: 3; width: 100%; max-width: none; }
+      .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .bottom-nav { display: flex; }
+      .subnav { display: none; }
+      .wallet-pill span.wl-txt { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-strip" id="topStrip">
+  🌾 Fresh Chakki Atta Delivered Home • Free Delivery above <span id="stripFree">₹499</span> • 5+1 Month Offer Live!
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" onclick="window.goPage('home')">
+      <div class="brand-icon" id="hdrLogo"><i class="fa-solid fa-wheat-awn"></i></div>
+      <div class="brand-txt">
+        <strong id="hdrBrand">Trishakti Bhog</strong>
+        <span id="hdrTag">Healthy Family, Happy Family</span>
+      </div>
+    </a>
+
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="globalSearch" placeholder="Search fresh atta, 5 KG, 10 KG, Sharbati..." onkeydown="if(event.key==='Enter') window.doSearch()" oninput="window.liveSearch()" />
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" title="Account" onclick="window.goPage('account')"><i class="fa-regular fa-user"></i></button>
+      <button class="icon-btn" title="Track Order" onclick="window.goPage('track')"><i class="fa-solid fa-truck-fast"></i></button>
+      <button class="icon-btn" title="Cart" onclick="window.goPage('cart')">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="badge-dot" id="cartBadge">0</span>
+      </button>
+      <button class="wallet-pill" onclick="window.goPage('wallet')">
+        <i class="fa-solid fa-wallet"></i>
+        <span id="hdrWallet">₹0</span>
+        <span class="wl-txt">Wallet</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="subnav">
+    <div class="subnav-inner" id="subNav">
+      <button class="nav-link active" data-p="home">Home</button>
+      <button class="nav-link" data-p="products">All Products</button>
+      <button class="nav-link" data-p="offers">Offers & Coupons</button>
+      <button class="nav-link" data-p="scheme">5+1 Offer</button>
+      <button class="nav-link" data-p="bulk">Bulk / Family Order</button>
+      <button class="nav-link" data-p="orders">My Orders</button>
+      <button class="nav-link" data-p="wallet">Wallet</button>
+      <button class="nav-link" data-p="reviews">Reviews</button>
+      <button class="nav-link" data-p="track">Track Order</button>
+      <button class="nav-link" data-p="contact">Contact Us</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. HOME PAGE ==================== -->
+  <section class="section-view active" id="view-home">
+    <div class="hero">
+      <div>
+        <div class="hero-tag"><i class="fa-solid fa-shield-halved"></i> 100% Pure Stone-Ground</div>
+        <h1>100% Pure<br>Chakki Atta</h1>
+        <p id="heroTagline">Healthy Family, Happy Family — Freshly milled & delivered to your doorstep.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="window.goPage('products')">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
+          <button class="btn btn-outline" onclick="window.goPage('scheme')"><i class="fa-solid fa-gift"></i> 5+1 Free Offer</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-bag" id="heroImgBox"><i class="fa-solid fa-wheat-awn" style="font-size:74px; color:#6b3410;"></i></div>
+      </div>
+    </div>
+
+    <div class="features-strip">
+      <div class="feat-card" onclick="window.goPage('products')">
+        <div class="feat-ic"><i class="fa-solid fa-truck-fast"></i></div>
+        <div><strong>Free Delivery</strong><span id="featFreeTxt">On orders above ₹499</span></div>
+      </div>
+      <div class="feat-card" onclick="window.goPage('wallet')">
+        <div class="feat-ic"><i class="fa-solid fa-wallet"></i></div>
+        <div><strong>Wallet Rewards</strong><span>Earn cashback & save</span></div>
+      </div>
+      <div class="feat-card" onclick="window.goPage('scheme')">
+        <div class="feat-ic"><i class="fa-solid fa-gift"></i></div>
+        <div><strong>5+1 Offer</strong><span>Buy 5 months, get 1 free</span></div>
+      </div>
+      <div class="feat-card" onclick="window.goPage('bulk')">
+        <div class="feat-ic"><i class="fa-solid fa-people-roof"></i></div>
+        <div><strong>Bulk Order</strong><span>Family & business packs</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Our Products</h2>
+      <button class="view-all" onclick="window.goPage('products')">View All <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div class="prod-grid" id="homeProductsGrid"></div>
+
+    <!-- Offer Preview -->
+    <div class="golden-offer" style="margin-top:22px;">
+      <div>
+        <h3 style="font-size:21px; font-weight:800; color:#2c1608;" id="homeOfferTitle">5 Month Shopping Get 6th Month Free!</h3>
+        <p style="font-size:13px; color:#4e3220; font-weight:600; margin:4px 0 12px;" id="homeOfferSub">Buy for 5 Months & Get 1 Month Extra Free Atta!</p>
+        <button class="btn btn-green btn-sm" onclick="window.goPage('offers')">View All Offers & Coupons</button>
+      </div>
+      <div class="offer-51" id="homeOfferBadge">5+1</div>
+    </div>
+
+    <!-- Reviews Preview -->
+    <div class="sec-head" style="margin-top:18px;">
+      <h2>Happy Customers Say</h2>
+      <button class="view-all" onclick="window.goPage('reviews')">View All Reviews <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div class="grid-auto" id="homeReviewsGrid"></div>
+  </section>
+
+  <!-- ==================== 2. ALL PRODUCTS ==================== -->
+  <section class="section-view" id="view-products">
+    <div class="sec-head">
+      <h2>All Products</h2>
+      <select class="input" id="prodSort" style="width:auto;" onchange="window.renderAllProducts()">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="chips" id="weightChips">
+      <button class="chip active" onclick="window.setWeightFilter('All', this)">All</button>
+      <button class="chip" onclick="window.setWeightFilter('1 KG', this)">1 KG</button>
+      <button class="chip" onclick="window.setWeightFilter('5 KG', this)">5 KG</button>
+      <button class="chip" onclick="window.setWeightFilter('10 KG', this)">10 KG</button>
+      <button class="chip" onclick="window.setWeightFilter('25 KG', this)">25 KG</button>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="prod-grid" id="allProductsGrid"></div>
+  </section>
+
+  <!-- ==================== 3. PRODUCT DETAILS ==================== -->
+  <section class="section-view" id="view-pdp">
+    <div style="font-size:12.5px; color:#786254; margin-bottom:14px;">
+      <span style="cursor:pointer; color:var(--green); font-weight:700;" onclick="window.goPage('home')">Home</span> ›
+      <span style="cursor:pointer; color:var(--green); font-weight:700;" onclick="window.goPage('products')">Products</span> ›
+      <span id="pdpCrumb">Product</span>
+    </div>
+    <div class="card" id="pdpContent"></div>
+  </section>
+
+  <!-- ==================== 4. CART PAGE ==================== -->
+  <section class="section-view" id="view-cart">
+    <div class="sec-head"><h2>Your Shopping Cart</h2><button class="view-all" onclick="window.goPage('products')">+ Continue Shopping</button></div>
+    <div class="two-col">
+      <div class="card">
+        <div id="cartItemsBox"></div>
+        <div style="margin-top:16px; border-top:1px dashed #d9c5b2; padding-top:14px;">
+          <label style="font-size:12.5px; font-weight:700; display:block; margin-bottom:7px;">Apply Coupon Code</label>
+          <div style="display:flex; gap:8px;">
+            <input class="input" id="cartCouponInput" placeholder="Enter coupon (e.g. SHUDDH50)" style="text-transform:uppercase;" />
+            <button class="btn btn-green" onclick="window.applyCoupon()">Apply</button>
+          </div>
+          <div id="appliedCouponMsg" style="font-size:12px; margin-top:6px; font-weight:700;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">Order Summary</h3>
+        <div id="cartSummaryBox"></div>
+        <button class="btn btn-green btn-block" style="margin-top:12px;" onclick="window.goCheckout()">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CHECKOUT PAGE ==================== -->
+  <section class="section-view" id="view-checkout">
+    <div class="sec-head"><h2>Checkout</h2><button class="view-all" onclick="window.goPage('cart')">← Back to Cart</button></div>
+    <div class="two-col">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="font-size:15.5px; font-weight:800;"><i class="fa-solid fa-location-dot" style="color:var(--green);"></i> Delivery Address</h3>
+          <button class="btn btn-outline btn-sm" onclick="window.openAddressModal()">+ Add / Change</button>
+        </div>
+        <div id="chkAddressBox" style="background:#fbf4ec; border:1px solid #dcc2a8; border-radius:11px; padding:12px; margin-bottom:16px;"></div>
+
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;"><i class="fa-solid fa-credit-card" style="color:var(--green);"></i> Payment Method</h3>
+        <div id="paymentMethodsBox"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#fbf0e4; border:1px solid #dfc09f; border-radius:11px; padding:10px 13px; margin-top:12px;">
+          <div>
+            <strong style="font-size:13px;"><i class="fa-solid fa-wallet" style="color:var(--green);"></i> Use Wallet Balance</strong>
+            <div style="font-size:11.5px; color:#6b3410;">Available: <span id="chkWalletAvail">₹0</span></div>
+          </div>
+          <input type="checkbox" id="useWalletChk" style="width:19px; height:19px; accent-color:var(--green);" onchange="window.renderCheckout()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">Order Summary</h3>
+        <div id="chkItemsMini"></div>
+        <div id="chkSummaryBox" style="margin-top:8px;"></div>
+        <button class="btn btn-green btn-block" style="margin-top:14px; padding:12px;" id="placeOrderBtn" onclick="window.placeOrder()">Pay Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. WALLET DASHBOARD ==================== -->
+  <section class="section-view" id="view-wallet">
+    <div class="sec-head"><h2>Wallet Dashboard</h2></div>
+    <div class="wallet-banner">
+      <div>
+        <div style="font-size:12.5px; opacity:0.9;">Available Wallet Balance</div>
+        <div style="font-size:34px; font-weight:800; margin:4px 0;" id="walletBigBal">₹0</div>
+        <div style="font-size:12px; opacity:0.9;">Earn 5% shopping cashback on every delivered order!</div>
+      </div>
+      <button class="btn btn-gold" onclick="window.goPage('cart')"><i class="fa-solid fa-cart-shopping"></i> Use Wallet</button>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:6px;"><i class="fa-solid fa-gift" style="color:#d98a12;"></i> Rewards Progress (5+1 Offer)</h3>
+        <p style="font-size:12.5px; color:#786254;" id="walletMonthTxt">0 / 5 Months Completed</p>
+        <div class="month-dots" id="walletMonthDots"></div>
+        <p style="font-size:12px; font-weight:700; color:var(--green-dark); margin-top:12px;">🎁 Next Month Reward: Free Atta Pack!</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Wallet History</h3>
+        <div id="walletHistoryBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. MY ORDERS ==================== -->
+  <section class="section-view" id="view-orders">
+    <div class="sec-head"><h2>My Orders</h2></div>
+    <div class="chips" id="orderFilterChips">
+      <button class="chip active" onclick="window.setOrderFilter('All', this)">All Orders</button>
+      <button class="chip" onclick="window.setOrderFilter('Pending', this)">Pending</button>
+      <button class="chip" onclick="window.setOrderFilter('Processing', this)">Processing</button>
+      <button class="chip" onclick="window.setOrderFilter('Delivered', this)">Delivered</button>
+    </div>
+    <div id="myOrdersList" style="display:flex; flex-direction:column; gap:12px;"></div>
+  </section>
+
+  <!-- ==================== 8. BULK / JOINT FAMILY ORDER ==================== -->
+  <section class="section-view" id="view-bulk">
+    <div class="sec-head"><h2>Bulk / Joint Family Order</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <div style="width:68px; height:68px; border-radius:16px; background:#f8ede3; display:flex; align-items:center; justify-content:center; font-size:32px; color:var(--green);">
+            <i class="fa-solid fa-people-roof"></i>
+          </div>
+          <div>
+            <h3 style="font-size:18px; font-weight:800;">Add Family Members & Order Together</h3>
+            <p style="font-size:12.5px; color:#786254;">Get bulk discounts & shared monthly delivery benefits.</p>
+          </div>
+        </div>
+        <div class="pdp-checks" style="margin-top:0;">
+          <div><i class="fa-solid fa-circle-check"></i> Special Bulk Discount (50 KG+)</div>
+          <div><i class="fa-solid fa-circle-check"></i> Dedicated Monthly Delivery Slot</div>
+          <div><i class="fa-solid fa-circle-check"></i> Shared Family Order History</div>
+        </div>
+
+        <h4 style="font-size:14px; font-weight:800; margin:14px 0 8px;">Submit Bulk / Family Order Request</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Family / Business Name *</label><input class="input" id="blkName" placeholder="Sharma Joint Family" /></div>
+          <div class="form-group"><label>Phone Number *</label><input class="input" id="blkPhone" placeholder="9876543210" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Order Type</label><select class="input" id="blkType"><option>Family Pack</option><option>Institutional</option><option>Wholesale</option></select></div>
+          <div class="form-group"><label>Quantity (KG) *</label><input type="number" class="input" id="blkQty" value="50" min="10" /></div>
+        </div>
+        <button class="btn btn-green btn-block" onclick="window.submitBulkOrder()"><i class="fa-solid fa-paper-plane"></i> Create Family Group / Request Quote</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Family Members / Groups</h3>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input class="input" id="famMemberInput" placeholder="Member name (e.g. Mummy, Bhaiya)" />
+          <button class="btn btn-gold" onclick="window.addFamilyMember()">Add</button>
+        </div>
+        <div id="famMembersList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. 5 MONTH OFFER (5+1 SCHEME) ==================== -->
+  <section class="section-view" id="view-scheme">
+    <div class="sec-head"><h2>5 Month Shopping Offer</h2></div>
+    <div class="golden-offer">
+      <div>
+        <h2 style="font-size:26px; font-weight:800; color:#2c1608;" id="schemeTitle">5 Months Shopping<br>Get 6th Month Free!</h2>
+        <p style="font-size:13.5px; color:#4e3220; font-weight:600; margin-top:8px;" id="schemeSub">Regular monthly order karein aur 6th month FREE atta paayein!</p>
+      </div>
+      <div class="offer-51" id="schemeBadge">5+1</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="font-size:18px; font-weight:800;">Your Progress: <span id="schemeProgTxt" style="color:var(--green);">0 / 5 Months</span></h3>
+      <div class="month-dots" id="schemeDots" style="justify-content:center; margin:18px 0;"></div>
+      <p style="font-size:13px; color:#5e493b; max-width:520px; margin:0 auto 16px;">
+        Har mahine kam se kam 1 order deliver hone par aapka ek checkmark complete hota hai. 5 checkmarks pure hone par 6th month aapka FREE pack unlocked!
+      </p>
+      <button class="btn btn-green" onclick="window.goPage('products')">Order Now & Complete Month <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <!-- ==================== 10. CUSTOMER REVIEWS ==================== -->
+  <section class="section-view" id="view-reviews">
+    <div class="sec-head">
+      <h2>Customer Reviews</h2>
+      <button class="btn btn-green btn-sm" onclick="window.openAddReviewModal()"><i class="fa-solid fa-plus"></i> Add Review</button>
+    </div>
+    <div class="chips" id="revFilterChips">
+      <button class="chip active" onclick="window.setRevFilter('all', this)">All Reviews</button>
+      <button class="chip" onclick="window.setRevFilter('photos', this)">Photos</button>
+      <button class="chip" onclick="window.setRevFilter('5star', this)">5 Star ★</button>
+    </div>
+    <div class="grid-auto" id="reviewsPageGrid"></div>
+  </section>
+
+  <!-- ==================== 11. ACCOUNT SECTION ==================== -->
+  <section class="section-view" id="view-account">
+    <div class="sec-head"><h2>My Account</h2></div>
+    <div class="account-grid">
+      <div class="card acc-menu" id="accMenu">
+        <button class="active" data-ap="profile" onclick="window.switchAccTab('profile', this)"><i class="fa-regular fa-user"></i> My Profile</button>
+        <button data-ap="addresses" onclick="window.switchAccTab('addresses', this)"><i class="fa-solid fa-location-dot"></i> My Addresses</button>
+        <button onclick="window.goPage('orders')"><i class="fa-solid fa-box"></i> Order History</button>
+        <button onclick="window.goPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet & Rewards</button>
+        <button onclick="window.goPage('reviews')"><i class="fa-regular fa-star"></i> My Reviews</button>
+        <button data-ap="refer" onclick="window.switchAccTab('refer', this)"><i class="fa-solid fa-share-nodes"></i> Refer & Earn</button>
+        <button style="color:var(--danger);" onclick="window.resetLocalProfile()"><i class="fa-solid fa-right-from-bracket"></i> Reset / Logout</button>
+      </div>
+      <div class="card" id="accContent"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. OFFERS & COUPONS ==================== -->
+  <section class="section-view" id="view-offers">
+    <div class="sec-head"><h2>Offers & Coupons</h2></div>
+    <div class="grid-auto" id="offersListBox" style="margin-bottom:20px;"></div>
+    <h3 style="font-size:17px; font-weight:800; color:var(--green-dark); margin-bottom:12px;">Available Discount Coupons</h3>
+    <div class="grid-auto" id="couponsListBox"></div>
+  </section>
+
+  <!-- ==================== 13. TRACK ORDER ==================== -->
+  <section class="section-view" id="view-track">
+    <div class="sec-head"><h2>Track Your Order</h2></div>
+    <div class="card" style="max-width:740px;">
+      <p style="font-size:13px; color:#786254; margin-bottom:12px;">Enter your Order ID (example: <strong>#10052</strong> ya aapka order number) to check live status from Firebase.</p>
+      <div style="display:flex; gap:9px; flex-wrap:wrap;">
+        <input class="input" id="trackInput" placeholder="Enter Order ID (e.g. #10052)" style="flex:1; min-width:200px;" />
+        <button class="btn btn-green" onclick="window.trackOrderNow()"><i class="fa-solid fa-magnifying-glass"></i> Track Now</button>
+      </div>
+      <div id="trackResult" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 14. CONTACT US ==================== -->
+  <section class="section-view" id="view-contact">
+    <div class="sec-head"><h2>Contact Us</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-size:19px; font-weight:800; margin-bottom:4px;">We are here to help you!</h3>
+        <p style="font-size:13px; color:#786254; margin-bottom:16px;">Order, bulk inquiry ya delivery help ke liye kabhi bhi sampark karein.</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a class="feat-card" id="cntPhoneLink" href="tel:+919876543210" style="text-decoration:none; color:inherit;">
+            <div class="feat-ic"><i class="fa-solid fa-phone"></i></div>
+            <div><strong id="cntPhoneTxt">+91 98765 43210</strong><span>Click to call support</span></div>
+          </a>
+          <a class="btn btn-green btn-block" id="cntWaLink" href="https://wa.me/919876543210" target="_blank" style="padding:13px; font-size:14.5px; text-decoration:none;">
+            <i class="fa-brands fa-whatsapp" style="font-size:19px;"></i> Chat on WhatsApp
+          </a>
+          <a class="feat-card" id="cntEmailLink" href="mailto:support@trishaktibhog.in" style="text-decoration:none; color:inherit;">
+            <div class="feat-ic"><i class="fa-solid fa-envelope"></i></div>
+            <div><strong id="cntEmailTxt">support@trishaktibhog.in</strong><span>Email us anytime</span></div>
+          </a>
+          <div class="feat-card" style="cursor:default;">
+            <div class="feat-ic"><i class="fa-solid fa-location-dot"></i></div>
+            <div><strong>Address</strong><span id="cntAddrTxt">India</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(160deg,#faf0e6,#ebd4bc);">
+        <div style="width:92px; height:92px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; color:var(--green); box-shadow:0 8px 20px rgba(67,32,14,0.1); margin-bottom:14px;">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <h3 style="font-size:18px; font-weight:800; color:var(--green-dark);">Fast Customer Support</h3>
+        <p style="font-size:13px; color:#4b3527; margin-top:6px;">Mon – Sun • 8:00 AM to 9:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div><strong id="footBrand">Trishakti Bhog</strong> — <span id="footTag">Healthy Family, Happy Family</span></div>
+    <div>Live Powered by Firebase &amp; ImgBB • &copy; 2026</div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bnav-btn active" data-p="home" onclick="window.goPage('home')"><i class="fa-solid fa-house"></i>Home</button>
+  <button class="bnav-btn" data-p="products" onclick="window.goPage('products')"><i class="fa-solid fa-bag-shopping"></i>Shop</button>
+  <button class="bnav-btn" data-p="orders" onclick="window.goPage('orders')"><i class="fa-solid fa-box"></i>Orders</button>
+  <button class="bnav-btn" data-p="wallet" onclick="window.goPage('wallet')"><i class="fa-solid fa-wallet"></i>Wallet</button>
+  <button class="bnav-btn" data-p="account" onclick="window.goPage('account')"><i class="fa-regular fa-user"></i>Account</button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="font-size:16px; font-weight:800;">Modal</h3>
+      <button class="btn btn-outline btn-sm" onclick="window.closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ==================== FIREBASE + IMGBB STORE SCRIPT ==================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+  import {
+    getDatabase, ref, set, push, update, onValue
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  // ======= SAME FIREBASE CONFIG AS ADMIN PANEL =======
+  const firebaseConfig = {
+    apiKey: "AIzaSyDMgAcb2LANE0xpRmxbNzB-Z5bkBqr0dus",
+    authDomain: "trisakti-bhog.firebaseapp.com",
+    databaseURL: "https://trisakti-bhog-default-rtdb.firebaseio.com",
+    projectId: "trisakti-bhog",
+    storageBucket: "trisakti-bhog.firebasestorage.app",
+    messagingSenderId: "544814168348",
+    appId: "1:544814168348:web:ba687c7961c51db7fd62d9",
+    measurementId: "G-P8G77Z14KN"
+  };
+
+  // ======= IMGBB API KEY =======
+  const IMGBB_API_KEY = "452b30ef0a5e791ae2cc7daabbf53034";
+
+  const app = initializeApp(firebaseConfig);
+  try { getAnalytics(app); } catch (e) {}
+  const db = getDatabase(app);
+
+  // Fallback SVG image
+  const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+      <rect width="240" height="240" rx="26" fill="#f8ede3"/>
+      <rect x="52" y="42" width="136" height="156" rx="18" fill="#8b4513" stroke="#43200e" stroke-width="5"/>
+      <text x="120" y="114" font-family="Arial" font-size="22" font-weight="bold" fill="#ffd45c" text-anchor="middle">TRISHAKTI</text>
+      <text x="120" y="148" font-family="Arial" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">BHOG</text>
+    </svg>`
+  );
+
+  // ======= LOCAL STATE (PERSISTED) =======
+  const ls = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+  };
+
+  const local = {
+    cart: ls.get("sa_cart", {}),              // { productId: qty }
+    wishlist: ls.get("sa_wish", []),          // [ productId ]
+    coupon: ls.get("sa_coupon", null),        // coupon object
+    myOrderIds: ls.get("sa_orders", []),      // [ orderNo ]
+    familyMembers: ls.get("sa_family", ["Mummy", "Papa"]),
+    profile: ls.get("sa_profile", {
+      name: "Nikhil Kumar",
+      email: "nikhil@gmail.com",
+      phone: "9876543210",
+      address: "DE-31, Basanti Colony, Rourkela, Odisha - 769012"
+    }),
+    addresses: ls.get("sa_addrs", [
+      { label: "Home", name: "Nikhil Kumar", phone: "9876543210", text: "DE-31, Basanti Colony, Rourkela, Odisha - 769012" }
+    ])
+  };
+
+  // Remote synced state
+  const store = {
+    products: {},
+    categories: {},
+    orders: {},
+    walletTransactions: {},
+    offers: {},
+    coupons: {},
+    reviews: {},
+    settings: {
+      brandName: "Trishakti Bhog",
+      tagline: "Healthy Family, Happy Family",
+      logoUrl: "",
+      phone: "+91 98765 43210",
+      email: "support@trishaktibhog.in",
+      address: "India",
+      whatsapp: { phone: "919876543210" },
+      delivery: { charge: 40, freeAbove: 499, eta: "Same Day / 24 Hours" },
+      payments: { cod: true, online: true, upiId: "trisaktibhog@upi" }
+    }
+  };
+
+  let weightFilter = "All";
+  let catFilter = "All";
+  let orderFilter = "All";
+  let revFilter = "all";
+  let selectedPay = "UPI / QR";
+  let accTab = "profile";
+  let pixelLoaded = false;
+
+  // Helpers
+  const inr = (n) => "₹" + Math.round(Number(n || 0)).toLocaleString("en-IN");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const fmtDate = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? "-" : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  };
+  const statusCls = (st) => {
+    const k = String(st || "").toLowerCase();
+    return k.includes("deliv") ? "b-delivered" : k.includes("proc") ? "b-processing" : k.includes("canc") ? "b-cancelled" : "b-pending";
+  };
+  function toast(msg, type = "ok") {
+    const el = document.createElement("div");
+    el.className = "toast" + (type === "err" ? " err" : type === "warn" ? " warn" : "");
+    el.innerHTML = `<i class="fa-solid ${type === "err" ? "fa-circle-xmark" : type === "warn" ? "fa-triangle-exclamation" : "fa-circle-check"}"></i> ${esc(msg)}`;
+    document.getElementById("toastWrap").appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+  function saveLocal() {
+    ls.set("sa_cart", local.cart);
+    ls.set("sa_wish", local.wishlist);
+    ls.set("sa_coupon", local.coupon);
+    ls.set("sa_orders", local.myOrderIds);
+    ls.set("sa_family", local.familyMembers);
+    ls.set("sa_profile", local.profile);
+    ls.set("sa_addrs", local.addresses);
+  }
+
+  // Fallback demo if Firebase is completely empty
+  function fallbackDemo() {
+    return {
+      products: {
+        d1: { name: "Trishakti Bhog Atta 1 KG", weight: "1 KG", category: "Chakki Atta", mrp: 50, price: 40, stock: 500, status: "Active", image: FALLBACK_IMG, description: "Fresh daily stone-ground chakki atta." },
+        d2: { name: "Trishakti Bhog Atta 5 KG", weight: "5 KG", category: "Chakki Atta", mrp: 220, price: 180, stock: 400, status: "Active", image: FALLBACK_IMG, description: "100% pure whole wheat soft roti family pack." },
+        d3: { name: "Trishakti Bhog Atta 10 KG", weight: "10 KG", category: "Chakki Atta", mrp: 400, price: 340, stock: 350, status: "Active", image: FALLBACK_IMG, description: "Best value 10 KG chakki atta pack." },
+        d4: { name: "Premium Atta 5 KG", weight: "5 KG", category: "MP Sharbati", mrp: 250, price: 200, stock: 220, status: "Active", image: FALLBACK_IMG, description: "Golden MP Sharbati wheat flour." }
+      },
+      offers: { o1: { title: "5 Months Shopping Get 6th Month Free!", subtitle: "Buy for 5 Months & Get 1 Month Extra Free!", badge: "5+1", status: "Active" } },
+      coupons: { c1: { code: "SHUDDH50", type: "Flat", value: 50, minOrder: 499, expiry: "2026-12-31", status: "Active" } },
+      reviews: { r1: { name: "Priya Sharma", rating: 5, text: "Very good quality atta. Roti soft banti hai.", status: "Approved" } }
+    };
+  }
+
+  // ======= WALLET BALANCE HELPER =======
+  function getCustomerTxns() {
+    const nm = (local.profile.name || "").trim().toLowerCase();
+    const all = Object.values(store.walletTransactions || {});
+    const mine = all.filter(t => (t.customer || "").trim().toLowerCase() === nm);
+    return mine.length ? mine : all.slice(0, 8);
+  }
+  function getWalletBalance() {
+    const txns = getCustomerTxns();
+    const bal = txns.reduce((a, t) => a + (t.type === "Debit" ? -Number(t.amount || 0) : Number(t.amount || 0)), 0);
+    return Math.max(0, bal);
+  }
+
+  // ======= NAVIGATION =======
+  window.goPage = (p) => {
+    document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+    const target = document.getElementById("view-" + p);
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+    document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (p === "cart") window.renderCart();
+    if (p === "checkout") window.renderCheckout();
+    if (p === "orders") renderOrders();
+    if (p === "wallet") renderWallet();
+    if (p === "account") renderAccount();
+    if (p === "scheme") renderScheme();
+  };
+  document.getElementById("subNav").addEventListener("click", (e) => {
+    const b = e.target.closest(".nav-link"); if (b) window.goPage(b.dataset.p);
+  });
+
+  // Search
+  window.doSearch = () => { window.goPage("products"); window.renderAllProducts(); };
+  window.liveSearch = () => {
+    if (document.getElementById("view-products").classList.contains("active")) window.renderAllProducts();
+  };
+
+  // Modal
+  window.openModal = (title, body, foot) => {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = body;
+    document.getElementById("modalFoot").innerHTML = foot;
+    document.getElementById("modalBg").classList.add("open");
+  };
+  window.closeModal = () => document.getElementById("modalBg").classList.remove("open");
+  document.getElementById("modalBg").addEventListener("click", (e) => { if (e.target.id === "modalBg") window.closeModal(); });
+
+  // ======= IMGBB UPLOAD (FOR CUSTOMER REVIEW PHOTOS) =======
+  window.uploadReviewImg = async (input) => {
+    const file = input.files?.[0]; if (!file) return;
+    const stat = document.getElementById("rvUpStat");
+    stat.textContent = "Uploading image...";
+    try {
+      const fd = new FormData(); fd.append("image", file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: fd });
+      const j = await res.json();
+      if (!j.success) throw new Error(j.error?.message || "Upload failed");
+      const url = j.data.display_url || j.data.url;
+      document.getElementById("rvImgUrl").value = url;
+      document.getElementById("rvPrevBox").innerHTML = `<img src="${url}" />`;
+      stat.textContent = "Uploaded ✓";
+      toast("Photo uploaded!");
+    } catch (err) {
+      stat.textContent = "Failed: " + err.message;
+      toast("Upload failed", "err");
+    }
+  };
+
+  // ======= RENDER ALL =======
+  function renderAll() {
+    applyBrand();
+    updateHeaderStats();
+    renderHome();
+    window.renderAllProducts();
+    renderOffersPage();
+    renderReviewsPage();
+    renderWallet();
+    renderScheme();
+    renderOrders();
+    renderFamilyMembers();
+    renderContact();
+    if (document.getElementById("view-cart").classList.contains("active")) window.renderCart();
+    if (document.getElementById("view-checkout").classList.contains("active")) window.renderCheckout();
+    if (document.getElementById("view-account").classList.contains("active")) renderAccount();
+    maybeInjectPixel();
+  }
+
+  function applyBrand() {
+    const s = store.settings || {};
+    const name = s.brandName || "Trishakti Bhog";
+    const freeMin = Number(s.delivery?.freeAbove ?? 499);
+    document.title = `${name} — Online Store`;
+    document.getElementById("hdrBrand").textContent = name;
+    document.getElementById("footBrand").textContent = name;
+    document.getElementById("hdrTag").textContent = s.tagline || "Healthy Family, Happy Family";
+    document.getElementById("footTag").textContent = s.tagline || "Healthy Family, Happy Family";
+    document.getElementById("stripFree").textContent = inr(freeMin);
+    document.getElementById("featFreeTxt").textContent = `On orders above ${inr(freeMin)}`;
+    if (s.logoUrl) {
+      document.getElementById("hdrLogo").innerHTML = `<img src="${esc(s.logoUrl)}" alt="${esc(name)}" />`;
+    }
+    const firstProdImg = Object.values(store.products || {}).find(p => p.image)?.image;
+    if (firstProdImg) {
+      document.getElementById("heroImgBox").innerHTML = `<img src="${esc(firstProdImg)}" onerror="this.style.display='none'" />`;
+    }
+  }
+
+  function updateHeaderStats() {
+    const qty = Object.values(local.cart).reduce((a, b) => a + Number(b || 0), 0);
+    document.getElementById("cartBadge").textContent = qty;
+    document.getElementById("hdrWallet").textContent = inr(getWalletBalance());
+  }
+
+  // Meta Pixel dynamic hook from Admin Panel Settings
+  function maybeInjectPixel() {
+    const px = store.settings?.pixel;
+    if (pixelLoaded || !px?.metaEnabled || !px?.metaId) return;
+    pixelLoaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', px.metaId);
+    window.fbq('track', 'PageView');
+  }
+
+  // ======= PRODUCT CARD HTML =======
+  function productCardHtml(id, p) {
+    const mrp = Number(p.mrp || p.price);
+    const price = Number(p.price || 0);
+    const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+    const qty = Number(local.cart[id] || 0);
+    const img = p.image || FALLBACK_IMG;
+    return `
+      <div class="prod-card">
+        ${disc > 0 ? `<div class="disc-badge">${disc}% OFF</div>` : ""}
+        <div class="prod-img-wrap" onclick="window.openProduct('${esc(id)}')">
+          <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+        </div>
+        <div class="prod-title" onclick="window.openProduct('${esc(id)}')">${esc(p.name)}</div>
+        <div class="prod-meta">${esc(p.weight || "")} ${p.category ? "• " + esc(p.category) : ""}</div>
+        <div class="prod-price-row">
+          <span class="price-now">${inr(price)}</span>
+          ${mrp > price ? `<span class="price-mrp">${inr(mrp)}</span>` : ""}
+        </div>
+        ${qty > 0
+          ? `<div class="qty-stepper"><button onclick="window.updateCart('${esc(id)}', -1)">−</button><span>${qty}</span><button onclick="window.updateCart('${esc(id)}', 1)">+</button></div>`
+          : `<button class="btn btn-green btn-sm btn-block" onclick="window.updateCart('${esc(id)}', 1)"><i class="fa-solid fa-plus"></i> Add</button>`
+        }
+      </div>`;
+  }
+
+  function activeProducts() {
+    return Object.entries(store.products || {}).filter(([, p]) => (p.status || "Active") !== "Inactive");
+  }
+
+  // ======= HOME =======
+  function renderHome() {
+    const prods = activeProducts().slice(0, 8);
+    document.getElementById("homeProductsGrid").innerHTML = prods.length
+      ? prods.map(([id, p]) => productCardHtml(id, p)).join("")
+      : `<div class="empty" style="grid-column:1/-1;"><i class="fa-solid fa-wheat-awn"></i>Products load ho rahe hain...</div>`;
+
+    const firstOff = Object.values(store.offers || {}).find(o => o.status !== "Inactive");
+    if (firstOff) {
+      document.getElementById("homeOfferTitle").textContent = firstOff.title;
+      document.getElementById("homeOfferSub").textContent = firstOff.subtitle || "";
+      document.getElementById("homeOfferBadge").textContent = firstOff.badge || "OFFER";
+    }
+
+    const revs = Object.values(store.reviews || {}).filter(r => r.status !== "Hidden").slice(0, 3);
+    document.getElementById("homeReviewsGrid").innerHTML = revs.map(r => `
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <strong>${esc(r.name)}</strong>
+          <span class="stars">${"★".repeat(Number(r.rating || 5))}</span>
+        </div>
+        <p style="font-size:12.5px; color:#4b3527;">${esc(r.text)}</p>
+      </div>`).join("");
+  }
+
+  // ======= ALL PRODUCTS =======
+  window.setWeightFilter = (w, btn) => {
+    weightFilter = w;
+    document.querySelectorAll("#weightChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    window.renderAllProducts();
+  };
+  window.setCatFilter = (c, btn) => {
+    catFilter = c;
+    document.querySelectorAll("#catChips .chip").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    window.renderAllProducts();
+  };
+
+  window.renderAllProducts = () => {
+    const cats = [...new Set(["All", ...Object.values(store.categories || {}).map(c => c.name), ...activeProducts().map(([, p]) => p.category).filter(Boolean)])];
+    document.getElementById("catChips").innerHTML = cats.map(c => `<button class="chip ${catFilter === c ? "active" : ""}" onclick="window.setCatFilter('${esc(c)}', this)">${esc(c)}</button>`).join("");
+
+    const q = (document.getElementById("globalSearch").value || "").toLowerCase();
+    const sort = document.getElementById("prodSort").value;
+    let list = activeProducts().filter(([, p]) => {
+      const matchQ = !q || (p.name + " " + (p.category || "") + " " + (p.weight || "")).toLowerCase().includes(q);
+      const matchW = weightFilter === "All" || String(p.weight || "").toUpperCase().includes(weightFilter) || String(p.name || "").toUpperCase().includes(weightFilter);
+      const matchC = catFilter === "All" || p.category === catFilter;
+      return matchQ && matchW && matchC;
+    });
+    if (sort === "low") list.sort((a, b) => Number(a[1].price) - Number(b[1].price));
+    if (sort === "high") list.sort((a, b) => Number(b[1].price) - Number(a[1].price));
+
+    document.getElementById("allProductsGrid").innerHTML = list.length
+      ? list.map(([id, p]) => productCardHtml(id, p)).join("")
+      : `<div class="empty" style="grid-column:1/-1;"><i class="fa-solid fa-box-open"></i>No matching products found.</div>`;
+  };
+
+  // ======= PRODUCT DETAILS =======
+  window.openProduct = (id) => {
+    const p = store.products[id]; if (!p) return;
+    const mrp = Number(p.mrp || p.price);
+    const price = Number(p.price || 0);
+    const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+    const wished = local.wishlist.includes(id);
+    document.getElementById("pdpCrumb").textContent = p.name;
+    document.getElementById("pdpContent").innerHTML = `
+      <div class="pdp-grid">
+        <div>
+          <img class="pdp-main-img" src="${esc(p.image || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" />
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <h1 style="font-size:24px; font-weight:800;">${esc(p.name)}</h1>
+            <button class="icon-btn" onclick="window.toggleWish('${esc(id)}')" title="Wishlist">
+              <i class="${wished ? "fa-solid" : "fa-regular"} fa-heart" style="color:${wished ? "#dc2626" : "#4b3527"}"></i>
+            </button>
+          </div>
+          <div style="font-size:13px; color:#5e493b; margin:4px 0 10px;">
+            <span class="stars">★★★★★</span> <strong>4.8</strong> • ${esc(p.weight || "")} • ${esc(p.category || "Chakki Atta")}
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px; font-weight:800; color:var(--green-dark);">${inr(price)}</span>
+            ${mrp > price ? `<span style="font-size:16px; color:#9c887a; text-decoration:line-through;">${inr(mrp)}</span>` : ""}
+            ${disc > 0 ? `<span class="badge b-delivered">${disc}% OFF</span>` : ""}
+          </div>
+          <p style="font-size:13.5px; color:#4b3527; line-height:1.55;">${esc(p.description || "100% pure freshly milled whole wheat chakki atta for soft & nutritious rotis.")}</p>
+          <div class="pdp-checks">
+            <div><i class="fa-solid fa-circle-check"></i> 100% Pure & Natural Whole Wheat</div>
+            <div><i class="fa-solid fa-circle-check"></i> Zero Maida & No Added Chemicals</div>
+            <div><i class="fa-solid fa-circle-check"></i> ${Number(p.stock || 0) > 0 ? "In Stock — Fast Delivery" : "Limited Stock"}</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
+            <span style="font-size:13px; font-weight:700;">Quantity:</span>
+            <div class="qty-stepper" style="width:120px;">
+              <button onclick="let s=document.getElementById('pdpQty'); s.textContent=Math.max(1,+s.textContent-1)">−</button>
+              <span id="pdpQty">1</span>
+              <button onclick="let s=document.getElementById('pdpQty'); s.textContent=+s.textContent+1">+</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button class="btn btn-green" onclick="window.addPdpToCart('${esc(id)}', false)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+            <button class="btn btn-gold" onclick="window.addPdpToCart('${esc(id)}', true)"><i class="fa-solid fa-bolt"></i> Buy Now</button>
+          </div>
+        </div>
+      </div>`;
+    window.goPage("pdp");
+  };
+
+  window.addPdpToCart = (id, goChk) => {
+    const qty = Number(document.getElementById("pdpQty")?.textContent || 1);
+    local.cart[id] = Number(local.cart[id] || 0) + qty;
+    saveLocal(); renderAll();
+    if (goChk) window.goCheckout(); else toast("Added to cart!");
+  };
+  window.toggleWish = (id) => {
+    const i = local.wishlist.indexOf(id);
+    if (i >= 0) local.wishlist.splice(i, 1); else local.wishlist.push(id);
+    saveLocal(); window.openProduct(id);
+    toast(i >= 0 ? "Removed from wishlist" : "Saved to wishlist!");
+  };
+
+  // ======= CART & PRICING =======
+  window.updateCart = (id, delta) => {
+    const next = Number(local.cart[id] || 0) + delta;
+    if (next <= 0) delete local.cart[id]; else local.cart[id] = next;
+    saveLocal(); updateHeaderStats(); renderHome(); window.renderAllProducts();
+    if (document.getElementById("view-cart").classList.contains("active")) window.renderCart();
+  };
+
+  function calcTotals(useWallet = false) {
+    let subtotal = 0;
+    const items = [];
+    Object.entries(local.cart).forEach(([id, qty]) => {
+      const p = store.products[id];
+      if (!p) return;
+      const line = Number(p.price || 0) * Number(qty);
+      subtotal += line;
+      items.push({ id, ...p, qty, line });
+    });
+    const freeAbove = Number(store.settings?.delivery?.freeAbove ?? 499);
+    const stdDel = Number(store.settings?.delivery?.charge ?? 40);
+    const delivery = subtotal === 0 || subtotal >= freeAbove ? 0 : stdDel;
+
+    let discount = 0;
+    if (local.coupon && subtotal >= Number(local.coupon.minOrder || 0)) {
+      discount = local.coupon.type === "Percent"
+        ? Math.round((subtotal * Number(local.coupon.value || 0)) / 100)
+        : Number(local.coupon.value || 0);
+    }
+    const afterDisc = Math.max(0, subtotal + delivery - discount);
+    const walletAvail = getWalletBalance();
+    const walletUsed = useWallet ? Math.min(walletAvail, afterDisc) : 0;
+    const total = Math.max(0, afterDisc - walletUsed);
+    return { items, subtotal, delivery, discount, walletUsed, total, freeAbove };
+  }
+
+  window.applyCoupon = () => {
+    const code = document.getElementById("cartCouponInput").value.trim().toUpperCase();
+    const msg = document.getElementById("appliedCouponMsg");
+    if (!code) { local.coupon = null; saveLocal(); msg.textContent = ""; return window.renderCart(); }
+    const found = Object.values(store.coupons || {}).find(c => (c.code || "").toUpperCase() === code && c.status !== "Inactive");
+    const t = calcTotals(false);
+    if (!found) {
+      msg.style.color = "#b91c1c"; msg.textContent = "Invalid or inactive coupon code.";
+      return;
+    }
+    if (t.subtotal < Number(found.minOrder || 0)) {
+      msg.style.color = "#b45309"; msg.textContent = `Minimum order ${inr(found.minOrder)} required.`;
+      return;
+    }
+    local.coupon = found; saveLocal();
+    msg.style.color = "#7c3a14"; msg.textContent = `Coupon ${found.code} applied ✓`;
+    toast("Coupon applied!");
+    window.renderCart();
+  };
+
+  window.renderCart = () => {
+    const t = calcTotals(false);
+    document.getElementById("cartItemsBox").innerHTML = t.items.length ? t.items.map(it => `
+      <div class="cart-row">
+        <img class="cart-thumb" src="${esc(it.image || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" />
+        <div style="flex:1; min-width:0;">
+          <strong style="font-size:14px;">${esc(it.name)}</strong>
+          <div style="font-size:12px; color:#786254;">${inr(it.price)} each</div>
+        </div>
+        <div class="qty-stepper" style="width:104px;">
+          <button onclick="window.updateCart('${esc(it.id)}', -1)">−</button>
+          <span>${it.qty}</span>
+          <button onclick="window.updateCart('${esc(it.id)}', 1)">+</button>
+        </div>
+        <strong style="width:66px; text-align:right;">${inr(it.line)}</strong>
+        <button class="btn btn-danger btn-sm" onclick="window.updateCart('${esc(it.id)}', -${it.qty})"><i class="fa-solid fa-trash"></i></button>
+      </div>`).join("") : `<div class="empty"><i class="fa-solid fa-cart-shopping"></i>Aapka cart khaali hai.<br><br><button class="btn btn-green btn-sm" onclick="window.goPage('products')">Start Shopping</button></div>`;
+
+    document.getElementById("cartSummaryBox").innerHTML = `
+      <div class="sum-line"><span>Subtotal</span><strong>${inr(t.subtotal)}</strong></div>
+      <div class="sum-line"><span>Delivery Charge</span><strong>${t.delivery === 0 ? "<span style='color:#8b4513'>FREE</span>" : inr(t.delivery)}</strong></div>
+      ${t.discount > 0 ? `<div class="sum-line" style="color:#7c3a14;"><span>Coupon (${esc(local.coupon.code)})</span><strong>− ${inr(t.discount)}</strong></div>` : ""}
+      <div class="sum-line total"><span>Total</span><span>${inr(t.total)}</span></div>
+      ${t.subtotal > 0 && t.subtotal < t.freeAbove ? `<div style="font-size:11.5px; color:#a05a1c; margin-top:6px;">Add ${inr(t.freeAbove - t.subtotal)} more for FREE delivery!</div>` : ""}
+    `;
+  };
+
+  // ======= CHECKOUT & PLACE ORDER (WRITES TO FIREBASE) =======
+  window.goCheckout = () => {
+    if (!Object.keys(local.cart).length) return toast("Pehle cart me product add karein!", "warn");
+    window.goPage("checkout");
+  };
+
+  window.renderCheckout = () => {
+    const addr = local.addresses[0] || { name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
+    document.getElementById("chkAddressBox").innerHTML = `
+      <strong>${esc(addr.name)}</strong> (${esc(addr.phone)})<br>
+      <span style="font-size:12.5px; color:#4b3527;">${esc(addr.text)}</span>`;
+
+    const py = store.settings?.payments || {};
+    const methods = [];
+    if (py.online !== false) {
+      methods.push({ name: "UPI / QR", icon: "fa-qrcode", sub: py.upiId ? `UPI: ${py.upiId}` : "Instant UPI Payment" });
+      methods.push({ name: "Card", icon: "fa-credit-card", sub: "Debit / Credit Card" });
+      methods.push({ name: "Net Banking", icon: "fa-building-columns", sub: "All Indian Banks" });
+    }
+    if (py.cod !== false) methods.push({ name: "COD", icon: "fa-money-bill-wave", sub: "Cash on Delivery" });
+    if (!methods.some(m => m.name === selectedPay)) selectedPay = methods[0]?.name || "COD";
+
+    document.getElementById("paymentMethodsBox").innerHTML = methods.map(m => `
+      <div class="pay-opt ${selectedPay === m.name ? "selected" : ""}" onclick="window.selectPay('${m.name}')">
+        <i class="fa-solid ${m.icon}" style="width:20px;"></i>
+        <div><div>${esc(m.name)}</div><div style="font-size:11px; color:#786254; font-weight:500;">${esc(m.sub)}</div></div>
+      </div>`).join("");
+
+    const useW = document.getElementById("useWalletChk").checked;
+    document.getElementById("chkWalletAvail").textContent = inr(getWalletBalance());
+    const t = calcTotals(useW);
+
+    document.getElementById("chkItemsMini").innerHTML = t.items.map(it => `
+      <div style="display:flex; align-items:center; gap:9px; padding:6px 0; border-bottom:1px solid #f2e8de;">
+        <img src="${esc(it.image || FALLBACK_IMG)}" style="width:38px; height:38px; border-radius:7px; object-fit:cover;" />
+        <div style="flex:1; font-size:12.5px;"><strong>${esc(it.name)}</strong><div style="color:#786254;">Qty: ${it.qty}</div></div>
+        <strong style="font-size:13px;">${inr(it.line)}</strong>
+      </div>`).join("");
+
+    document.getElementById("chkSummaryBox").innerHTML = `
+      <div class="sum-line"><span>Subtotal</span><strong>${inr(t.subtotal)}</strong></div>
+      <div class="sum-line"><span>Delivery</span><strong>${t.delivery === 0 ? "FREE" : inr(t.delivery)}</strong></div>
+      ${t.discount > 0 ? `<div class="sum-line" style="color:#7c3a14;"><span>Coupon Discount</span><strong>− ${inr(t.discount)}</strong></div>` : ""}
+      ${t.walletUsed > 0 ? `<div class="sum-line" style="color:#7c3a14;"><span>Wallet Used</span><strong>− ${inr(t.walletUsed)}</strong></div>` : ""}
+      <div class="sum-line total"><span>Total Payable</span><span>${inr(t.total)}</span></div>`;
+
+    document.getElementById("placeOrderBtn").textContent = selectedPay === "COD" ? `Place Order (${inr(t.total)} COD)` : `Pay Now ${inr(t.total)}`;
+  };
+  window.selectPay = (m) => { selectedPay = m; window.renderCheckout(); };
+
+  window.openAddressModal = () => {
+    const a = local.addresses[0] || {};
+    window.openModal("Delivery Address", `
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input class="input" id="adName" value="${esc(a.name || local.profile.name)}" /></div>
+        <div class="form-group"><label>Mobile Number *</label><input class="input" id="adPhone" value="${esc(a.phone || local.profile.phone)}" /></div>
+      </div>
+      <div class="form-group"><label>Full Address & Pincode *</label><textarea class="input" id="adText">${esc(a.text || local.profile.address)}</textarea></div>
+    `, `<button class="btn btn-outline" onclick="window.closeModal()">Cancel</button>
+        <button class="btn btn-green" onclick="window.saveAddr()">Save Address</button>`);
+  };
+  window.saveAddr = () => {
+    const name = document.getElementById("adName").value.trim();
+    const phone = document.getElementById("adPhone").value.trim();
+    const text = document.getElementById("adText").value.trim();
+    if (!name || !phone || !text) return toast("Fill all address fields", "warn");
+    local.addresses[0] = { label: "Home", name, phone, text };
+    local.profile = { ...local.profile, name, phone, address: text };
+    saveLocal(); window.closeModal(); window.renderCheckout(); toast("Address updated!");
+  };
+
+  window.placeOrder = async () => {
+    const useW = document.getElementById("useWalletChk").checked;
+    const t = calcTotals(useW);
+    if (!t.items.length) return toast("Cart is empty", "warn");
+    const addr = local.addresses[0] || local.profile;
+    const orderNo = "#ORD" + Math.floor(10000 + Math.random() * 89999);
+    const itemsText = t.items.map(i => `${i.name} x${i.qty}`).join(", ");
+    const orderObj = {
+      orderNo,
+      customer: addr.name || "Customer",
+      phone: addr.phone || "",
+      address: addr.text || "",
+      items: itemsText,
+      amount: t.total,
+      subtotal: t.subtotal,
+      deliveryCharge: t.delivery,
+      discount: t.discount,
+      walletUsed: t.walletUsed,
+      payment: selectedPay,
+      status: "Pending",
+      date: new Date().toISOString()
+    };
+
+    try {
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true; btn.textContent = "Placing Order...";
+      await set(push(ref(db, "orders")), orderObj);
+
+      // Update product stock & sold count in Firebase
+      for (const it of t.items) {
+        const cur = store.products[it.id] || {};
+        if (!it.id.startsWith("d")) {
+          await update(ref(db, `products/${it.id}`), {
+            stock: Math.max(0, Number(cur.stock || 0) - Number(it.qty)),
+            sold: Number(cur.sold || 0) + Number(it.qty)
+          });
+        }
+      }
+
+      // Wallet transactions (debit if used + 5% cashback reward!)
+      if (t.walletUsed > 0) {
+        await set(push(ref(db, "walletTransactions")), {
+          customer: orderObj.customer, type: "Debit", desc: `Used on ${orderNo}`, amount: t.walletUsed, date: new Date().toISOString()
+        });
+      }
+      const cashback = Math.round(t.subtotal * 0.05);
+      if (cashback > 0) {
+        await set(push(ref(db, "walletTransactions")), {
+          customer: orderObj.customer, type: "Credit", desc: `Cashback ${orderNo}`, amount: cashback, date: new Date().toISOString()
+        });
+      }
+
+      // Clear cart
+      local.myOrderIds.unshift(orderNo);
+      local.cart = {}; local.coupon = null;
+      saveLocal();
+      btn.disabled = false;
+
+      const waNum = (store.settings?.whatsapp?.phone || "919876543210").replace(/\D/g, "");
+      const waMsg = encodeURIComponent(`Namaste! Mera order ${orderNo} confirm karein.\nItems: ${itemsText}\nTotal: ₹${t.total}\nAddress: ${addr.text}`);
+
+      window.openModal("🎉 Order Placed Successfully!", `
+        <div style="text-align:center;">
+          <div style="width:68px; height:68px; border-radius:50%; background:#f3e3d3; color:#6b3410; display:inline-flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:10px;"><i class="fa-solid fa-check"></i></div>
+          <h3 style="font-size:20px; font-weight:800;">Order ${esc(orderNo)}</h3>
+          <p style="font-size:13px; color:#5e493b; margin:6px 0 12px;">Aapka order Admin Panel me receive ho gaya hai! ${cashback > 0 ? `<br><strong>+₹${cashback} Wallet Cashback earned!</strong>` : ""}</p>
+          <a class="btn btn-green btn-block" href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" style="text-decoration:none; margin-bottom:8px;">
+            <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp
+          </a>
+        </div>
+      `, `<button class="btn btn-outline" onclick="window.closeModal(); window.goPage('orders')">View My Orders</button>
+          <button class="btn btn-gold" onclick="window.closeModal(); document.getElementById('trackInput').value='${orderNo}'; window.goPage('track'); window.trackOrderNow()">Track Order</button>`);
+      renderAll();
+    } catch (err) {
+      toast("Order failed: " + err.message, "err");
+      document.getElementById("placeOrderBtn").disabled = false;
+      window.renderCheckout();
+    }
+  };
+
+  // ======= WALLET & 5+1 SCHEME =======
+  function getCompletedMonths() {
+    const mine = getMyOrdersList().filter(o => o.status === "Delivered").length;
+    return Math.min(5, Math.max(mine, 0));
+  }
+  function renderMonthDots(elId, count) {
+    let html = "";
+    for (let i = 1; i <= 5; i++) {
+      html += `<div class="m-dot ${i <= count ? "done" : ""}">${i <= count ? "✓" : i}</div>`;
+    }
+    html += `<div class="m-dot free">FREE</div>`;
+    document.getElementById(elId).innerHTML = html;
+  }
+  function renderWallet() {
+    const bal = getWalletBalance();
+    const months = getCompletedMonths();
+    document.getElementById("walletBigBal").textContent = inr(bal);
+    document.getElementById("walletMonthTxt").textContent = `${months} / 5 Months Completed`;
+    renderMonthDots("walletMonthDots", months);
+    const txns = [...getCustomerTxns()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    document.getElementById("walletHistoryBox").innerHTML = txns.length ? txns.map(t => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed #e5d5c5;">
+        <div><strong style="font-size:13px;">${esc(t.desc)}</strong><div style="font-size:11px; color:#786254;">${fmtDate(t.date)}</div></div>
+        <strong style="color:${t.type === "Debit" ? "#b91c1c" : "#8b4513"};">${t.type === "Debit" ? "−" : "+"} ${inr(t.amount)}</strong>
+      </div>`).join("") : `<div class="empty">No wallet transactions yet.</div>`;
+  }
+  function renderScheme() {
+    const firstOff = Object.values(store.offers || {})[0];
+    if (firstOff) {
+      document.getElementById("schemeTitle").textContent = firstOff.title;
+      document.getElementById("schemeSub").textContent = firstOff.subtitle || "";
+      document.getElementById("schemeBadge").textContent = firstOff.badge || "5+1";
+    }
+    const m = getCompletedMonths();
+    document.getElementById("schemeProgTxt").textContent = `${m} / 5 Months`;
+    renderMonthDots("schemeDots", m);
+  }
+
+  // ======= MY ORDERS =======
+  function getMyOrdersList() {
+    const ph = (local.profile.phone || "").replace(/\D/g, "");
+    const all = Object.values(store.orders || {}).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const mine = all.filter(o => local.myOrderIds.includes(o.orderNo) || (ph && (o.phone || "").replace(/\D/g, "") === ph));
+    return mine.length ? mine : all.slice(0, 5);
+  }
+  window.setOrderFilter = (f, btn) => {
+    orderFilter = f;
+    document.querySelectorAll("#orderFilterChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    renderOrders();
+  };
+  function renderOrders() {
+    let list = getMyOrdersList();
+    if (orderFilter !== "All") list = list.filter(o => o.status === orderFilter);
+    document.getElementById("myOrdersList").innerHTML = list.length ? list.map(o => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:15px;">Order ${esc(o.orderNo || "")}</strong>
+          <div style="font-size:12px; color:#786254; margin:2px 0;">${fmtDate(o.date)} • ${esc(o.payment || "COD")}</div>
+          <div style="font-size:12.5px; color:#4b3527;">${esc(o.items || "")}</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge ${statusCls(o.status)}">${esc(o.status || "Pending")}</span>
+          <div style="font-size:18px; font-weight:800; margin:5px 0;">${inr(o.amount)}</div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('trackInput').value='${esc(o.orderNo || "")}'; window.goPage('track'); window.trackOrderNow()">Track →</button>
+        </div>
+      </div>`).join("") : `<div class="card empty"><i class="fa-solid fa-box-open"></i>No orders found in this tab.</div>`;
+  }
+
+  // ======= BULK / FAMILY ORDERS =======
+  window.addFamilyMember = () => {
+    const v = document.getElementById("famMemberInput").value.trim(); if (!v) return;
+    local.familyMembers.push(v); saveLocal();
+    document.getElementById("famMemberInput").value = "";
+    renderFamilyMembers(); toast("Member added!");
+  };
+  function renderFamilyMembers() {
+    document.getElementById("famMembersList").innerHTML = local.familyMembers.map((m, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f2e8de;">
+        <span><i class="fa-solid fa-user-check" style="color:var(--green); margin-right:7px;"></i><strong>${esc(m)}</strong></span>
+        <button class="btn btn-danger btn-sm" onclick="window.rmFam(${i})"><i class="fa-solid fa-xmark"></i></button>
+      </div>`).join("") || `<div class="empty">No family members added.</div>`;
+  }
+  window.rmFam = (i) => { local.familyMembers.splice(i, 1); saveLocal(); renderFamilyMembers(); };
+
+  window.submitBulkOrder = async () => {
+    const name = document.getElementById("blkName").value.trim();
+    const phone = document.getElementById("blkPhone").value.trim();
+    const qtyKg = Number(document.getElementById("blkQty").value || 0);
+    if (!name || !phone || !qtyKg) return toast("Fill required details", "warn");
+    try {
+      await set(push(ref(db, "bulkOrders")), {
+        id: "BLK-" + Math.floor(100 + Math.random() * 899),
+        name, phone, qtyKg, type: document.getElementById("blkType").value,
+        value: qtyKg * 32, status: "Pending"
+      });
+      toast("Bulk order request Admin Panel me bhej di gayi!");
+      document.getElementById("blkName").value = "";
+    } catch (e) { toast(e.message, "err"); }
+  };
+
+  // ======= REVIEWS (WITH IMGBB UPLOAD) =======
+  window.setRevFilter = (f, btn) => {
+    revFilter = f;
+    document.querySelectorAll("#revFilterChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    renderReviewsPage();
+  };
+  function renderReviewsPage() {
+    let list = Object.values(store.reviews || {}).filter(r => r.status !== "Hidden");
+    if (revFilter === "photos") list = list.filter(r => r.image);
+    if (revFilter === "5star") list = list.filter(r => Number(r.rating) === 5);
+    document.getElementById("reviewsPageGrid").innerHTML = list.length ? list.map(r => `
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong>${esc(r.name)}</strong>
+          <span class="stars">${"★".repeat(Number(r.rating || 5))}</span>
+        </div>
+        <p style="font-size:13px; color:#4b3527; margin-bottom:8px;">${esc(r.text)}</p>
+        ${r.image ? `<img src="${esc(r.image)}" style="width:100%; height:140px; object-fit:cover; border-radius:10px;" onerror="this.style.display='none'" />` : ""}
+      </div>`).join("") : `<div class="empty">No reviews in this filter.</div>`;
+  }
+  window.openAddReviewModal = () => {
+    window.openModal("Add Your Review", `
+      <div class="form-row">
+        <div class="form-group"><label>Your Name *</label><input class="input" id="rvName" value="${esc(local.profile.name)}" /></div>
+        <div class="form-group"><label>Rating</label><select class="input" id="rvRate"><option value="5">5 Stars ★</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select></div>
+      </div>
+      <div class="form-group"><label>Your Experience *</label><textarea class="input" id="rvText" placeholder="Roti soft banti hai? Quality kaisi lagi?"></textarea></div>
+      <div class="form-group"><label>Upload Photo (Optional — ImgBB)</label>
+        <div class="upload-box">
+          <div class="upload-prev" id="rvPrevBox"><i class="fa-solid fa-camera"></i></div>
+          <div style="flex:1;">
+            <input type="file" accept="image/*" onchange="window.uploadReviewImg(this)" />
+            <div id="rvUpStat" style="font-size:11.5px; color:#7c3a14; margin-top:4px;"></div>
+            <input type="hidden" id="rvImgUrl" />
+          </div>
+        </div>
+      </div>
+    `, `<button class="btn btn-outline" onclick="window.closeModal()">Cancel</button>
+        <button class="btn btn-green" onclick="window.submitReview()">Post Review</button>`);
+  };
+  window.submitReview = async () => {
+    const name = document.getElementById("rvName").value.trim();
+    const text = document.getElementById("rvText").value.trim();
+    if (!name || !text) return toast("Name & review text required", "warn");
+    try {
+      await set(push(ref(db, "reviews")), {
+        name, text, rating: Number(document.getElementById("rvRate").value),
+        image: document.getElementById("rvImgUrl").value, status: "Approved"
+      });
+      window.closeModal(); toast("Review live ho gaya! Dhanyawad!");
+    } catch (e) { toast(e.message, "err"); }
+  };
+
+  // ======= OFFERS & COUPONS =======
+  function renderOffersPage() {
+    const offs = Object.values(store.offers || {}).filter(o => o.status !== "Inactive");
+    document.getElementById("offersListBox").innerHTML = offs.map(o => `
+      <div class="card">
+        ${o.image ? `<img src="${esc(o.image)}" style="width:100%; height:130px; object-fit:cover; border-radius:10px; margin-bottom:10px;" />` : ""}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="badge b-delivered">${esc(o.badge || "OFFER")}</span>
+        </div>
+        <h3 style="font-size:16px; font-weight:800;">${esc(o.title)}</h3>
+        <p style="font-size:12.5px; color:#786254; margin-top:4px;">${esc(o.subtitle || "")}</p>
+      </div>`).join("") || `<div class="card empty">No active offers.</div>`;
+
+    const cpns = Object.values(store.coupons || {}).filter(c => c.status !== "Inactive");
+    document.getElementById("couponsListBox").innerHTML = cpns.map(c => `
+      <div class="coupon-box">
+        <strong style="font-size:16px; color:#6b3410;">Get ${c.type === "Percent" ? c.value + "%" : inr(c.value)} OFF</strong>
+        <span style="font-size:12px; color:#7c4a26;">On orders above ${inr(c.minOrder || 0)} • Valid till ${esc(c.expiry || "-")}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span class="coupon-code">${esc(c.code)}</span>
+          <button class="btn btn-green btn-sm" onclick="navigator.clipboard?.writeText('${esc(c.code)}'); toast('Copied ${esc(c.code)}!')">Copy</button>
+        </div>
+      </div>`).join("") || `<div class="card empty">No coupons right now.</div>`;
+  }
+
+  // ======= TRACK ORDER =======
+  window.trackOrderNow = () => {
+    const q = document.getElementById("trackInput").value.trim().toLowerCase().replace(/^#/, "");
+    const out = document.getElementById("trackResult");
+    if (!q) return;
+    const found = Object.values(store.orders || {}).find(o => String(o.orderNo || "").toLowerCase().replace(/^#/, "") === q);
+    if (!found) {
+      out.innerHTML = `<div class="empty"><i class="fa-solid fa-circle-question"></i>Order <strong>#${esc(q)}</strong> nahi mila. Order ID check karein.</div>`;
+      return;
+    }
+    const st = String(found.status || "Pending").toLowerCase();
+    const step = st.includes("deliv") ? 4 : st.includes("out") ? 3 : st.includes("proc") ? 2 : 1;
+    out.innerHTML = `
+      <div style="background:#fbf4ec; border:1px solid #dcc2a8; border-radius:12px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div><strong>Order ${esc(found.orderNo)}</strong> • ${esc(found.customer)}<div style="font-size:12px; color:#786254;">${esc(found.items)}</div></div>
+          <div><span class="badge ${statusCls(found.status)}">${esc(found.status)}</span> <strong>${inr(found.amount)}</strong></div>
+        </div>
+        <div class="timeline">
+          <div class="tl-step ${step >= 1 ? "done" : ""}"><i class="fa-solid fa-clipboard-check"></i><strong>Order Placed</strong><span>${fmtDate(found.date)}</span></div>
+          <div class="tl-step ${step >= 2 ? "done" : ""}"><i class="fa-solid fa-box"></i><strong>Packed / Processing</strong><span>${step >= 2 ? "Completed" : "Pending"}</span></div>
+          <div class="tl-step ${step >= 3 ? "done" : ""}"><i class="fa-solid fa-truck-fast"></i><strong>Out for Delivery</strong><span>${step >= 3 ? "On the way" : "Waiting"}</span></div>
+          <div class="tl-step ${step >= 4 ? "done" : ""}"><i class="fa-solid fa-house-circle-check"></i><strong>Delivered</strong><span>${step >= 4 ? "Done ✓" : "Expected soon"}</span></div>
+        </div>
+      </div>`;
+  };
+
+  // ======= ACCOUNT =======
+  window.switchAccTab = (t, btn) => {
+    accTab = t;
+    document.querySelectorAll("#accMenu button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderAccount();
+  };
+  function renderAccount() {
+    const box = document.getElementById("accContent");
+    const p = local.profile;
+    if (accTab === "profile") {
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
+          <div style="width:62px; height:62px; border-radius:50%; background:var(--green-soft); color:var(--green-dark); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800;">${esc((p.name || "U")[0].toUpperCase())}</div>
+          <div style="flex:1;"><h3 style="font-size:19px; font-weight:800;">${esc(p.name)}</h3><div style="font-size:13px; color:#786254;">${esc(p.email)}</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input class="input" id="prName" value="${esc(p.name)}" /></div>
+          <div class="form-group"><label>Email</label><input class="input" id="prEmail" value="${esc(p.email)}" /></div>
+          <div class="form-group"><label>Phone</label><input class="input" id="prPhone" value="${esc(p.phone)}" /></div>
+          <div class="form-group"><label>City / Address</label><input class="input" id="prAddr" value="${esc(p.address)}" /></div>
+        </div>
+        <button class="btn btn-green" onclick="window.saveProfile()">Save Profile &amp; Sync</button>`;
+    } else if (accTab === "addresses") {
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:17px; font-weight:800;">Saved Addresses</h3>
+          <button class="btn btn-green btn-sm" onclick="window.openAddressModal()">Edit Address</button>
+        </div>
+        ${local.addresses.map(a => `<div class="card" style="background:#fbf6f0;"><strong>${esc(a.name)}</strong> (${esc(a.phone)})<p style="font-size:13px; color:#4b3527; margin-top:4px;">${esc(a.text)}</p></div>`).join("")}`;
+    } else if (accTab === "refer") {
+      const code = "ATTA" + (p.name || "REF").replace(/\s+/g, "").slice(0, 4).toUpperCase();
+      const share = encodeURIComponent(`Use my code ${code} on Trishakti Bhog and get ₹50 bonus cashback on fresh chakki atta!`);
+      box.innerHTML = `
+        <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">Refer &amp; Earn ₹50</h3>
+        <p style="font-size:13px; color:#5e493b; margin-bottom:14px;">Apne dosto &amp; parivar ko share karein aur har successful order par ₹50 wallet bonus kamayein!</p>
+        <div class="coupon-box" style="max-width:340px;">
+          <span style="font-size:12px; font-weight:700;">Your Referral Code</span>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="coupon-code">${esc(code)}</span>
+            <button class="btn btn-green btn-sm" onclick="navigator.clipboard?.writeText('${code}'); toast('Referral code copied!')">Copy</button>
+          </div>
+        </div>
+        <a class="btn btn-gold" href="https://wa.me/?text=${share}" target="_blank" style="margin-top:12px; text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> Share on WhatsApp</a>`;
+    }
+  }
+  window.saveProfile = async () => {
+    local.profile = {
+      name: document.getElementById("prName").value.trim() || "Customer",
+      email: document.getElementById("prEmail").value.trim(),
+      phone: document.getElementById("prPhone").value.trim(),
+      address: document.getElementById("prAddr").value.trim()
+    };
+    local.addresses[0] = { label: "Home", name: local.profile.name, phone: local.profile.phone, text: local.profile.address };
+    saveLocal();
+    try {
+      const key = "cust_" + (local.profile.phone.replace(/\D/g, "") || Date.now());
+      await set(ref(db, `customers/${key}`), {
+        name: local.profile.name, phone: local.profile.phone, city: local.profile.address.slice(0, 40),
+        orders: getMyOrdersList().length, wallet: getWalletBalance(), status: "Active"
+      });
+    } catch {}
+    toast("Profile saved & synced!");
+    renderAll();
+  };
+  window.resetLocalProfile = () => {
+    if (!confirm("Local cart & profile reset karein?")) return;
+    localStorage.clear(); location.reload();
+  };
+
+  // ======= CONTACT =======
+  function renderContact() {
+    const s = store.settings || {};
+    const ph = s.phone || "+91 98765 43210";
+    const wa = (s.whatsapp?.phone || ph).replace(/\D/g, "");
+    const em = s.email || "support@trishaktibhog.in";
+    document.getElementById("cntPhoneTxt").textContent = ph;
+    document.getElementById("cntPhoneLink").href = "tel:" + ph.replace(/\s+/g, "");
+    document.getElementById("cntWaLink").href = `https://wa.me/${wa}?text=${encodeURIComponent("Namaste! Mujhe Trishakti Bhog ke bare me jankari chahiye.")}`;
+    document.getElementById("cntEmailTxt").textContent = em;
+    document.getElementById("cntEmailLink").href = "mailto:" + em;
+    document.getElementById("cntAddrTxt").textContent = s.address || "India";
+  }
+
+  // Expose toast globally for inline onclick
+  window.toast = toast;
+
+  // ======= LIVE FIREBASE SYNC =======
+  onValue(ref(db, "/"), (snap) => {
+    const val = snap.val();
+    if (!val || Object.keys(val).length === 0) {
+      Object.assign(store, fallbackDemo());
+    } else {
+      store.products = val.products || {};
+      store.categories = val.categories || {};
+      store.orders = val.orders || {};
+      store.walletTransactions = val.walletTransactions || {};
+      store.offers = val.offers || {};
+      store.coupons = val.coupons || {};
+      store.reviews = val.reviews || {};
+      if (val.settings) store.settings = { ...store.settings, ...val.settings };
+    }
+    renderAll();
+  }, (err) => {
+    console.warn("Firebase read issue:", err.message);
+    Object.assign(store, fallbackDemo());
+    renderAll();
+  });
+
+  // Instant first render
+  renderAll();
+</script>
+</body>
+</html>
